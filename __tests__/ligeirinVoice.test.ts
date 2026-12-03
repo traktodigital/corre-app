@@ -376,9 +376,22 @@ describe('fala: com o módulo nativo', () => {
     expect(native.stop).toHaveBeenCalled();
   });
 
-  it('o prazo cresce com o tamanho do texto', () => {
-    expect(speakTimeoutMs('curto')).toBe(20_000);
-    expect(speakTimeoutMs('x'.repeat(500))).toBe(75_000);
+  it('TTS que demora a começar não corta a fala', async () => {
+    // Emulador: ~7 s até a voz sair e o resto falando 139 caracteres. O prazo
+    // antigo (20,85 s, contado antes da voz começar) cortava o fim.
+    jest.useFakeTimers();
+    native.speak.mockReturnValueOnce(
+      new Promise(resolve => setTimeout(() => resolve('done'), 22_000)),
+    );
+    const result = speak('x'.repeat(139));
+    await jest.advanceTimersByTimeAsync(22_000);
+    await expect(result).resolves.toBe('spoken');
+    expect(native.stop).not.toHaveBeenCalled();
+  });
+
+  it('o prazo tem folga para a voz começar e cresce com o texto', () => {
+    expect(speakTimeoutMs('curto')).toBe(35_000);
+    expect(speakTimeoutMs('x'.repeat(500))).toBe(90_000);
   });
 });
 

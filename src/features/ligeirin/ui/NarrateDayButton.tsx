@@ -105,6 +105,7 @@ export function NarrateDayButton({ style }: { style?: StyleProp<ViewStyle> }) {
   }, []);
 
   const noVoice = voice === false;
+  const idleTitle = noVoice ? 'Ver o resumo do dia' : 'Ouvir o resumo do dia';
 
   return (
     <View style={[styles.root, style]}>
@@ -119,8 +120,11 @@ export function NarrateDayButton({ style }: { style?: StyleProp<ViewStyle> }) {
           onPress={halt}
         />
       ) : (
+        // Label explícito: sem ele o Android mantinha o "Parar a narração..."
+        // do botão anterior depois que a fala acabava.
         <Button
-          title={noVoice ? 'Ver o resumo do dia' : 'Ouvir o resumo do dia'}
+          title={idleTitle}
+          accessibilityLabel={idleTitle}
           size="lg"
           fullWidth
           loading={phase === 'loading'}

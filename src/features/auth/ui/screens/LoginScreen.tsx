@@ -1,3 +1,4 @@
+import { CLUBE_ATIVO } from '../../../../core/config/flags';
 import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ScreenProps } from '../../../../app/navigation';
@@ -51,7 +52,11 @@ export function LoginScreen({ navigation }: ScreenProps<'Login'>) {
   return (
     <AuthLayout
       title="Bem-vindo de volta"
-      subtitle="Entra pra ver seus descontos e sua carteirinha."
+      subtitle={
+        CLUBE_ATIVO
+          ? 'Entra pra ver seus descontos e sua carteirinha.'
+          : 'Entra pra cuidar do seu corre: jornada, km, gastos e SOS na mão.'
+      }
       footer={
         <Pressable
           accessibilityRole="link"

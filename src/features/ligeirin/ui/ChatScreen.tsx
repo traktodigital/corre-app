@@ -3,14 +3,16 @@ import {
   ActivityIndicator,
   Keyboard,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   TextInput,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 import Bot from 'lucide-react-native/icons/bot';
 import Hand from 'lucide-react-native/icons/hand';
 import Info from 'lucide-react-native/icons/info';
@@ -51,7 +53,6 @@ import { ReportReplyButton } from './ReportReplyButton';
 import { useIsMoving } from './useIsMoving';
 
 const SOS_BUTTON_SPACE = 96;
-const IOS_HEADER_HEIGHT = 44;
 const SUMMARY_PROMPT = 'Como foi meu dia?';
 const RETRYABLE: LigeirinFailure[] = ['offline'];
 
@@ -156,6 +157,7 @@ function Conversation({ onConsentLost }: { onConsentLost: () => void }) {
   const { colors, radius, layout } = useTheme();
   const { signOut } = useSession();
   const insets = useSafeAreaInsets();
+  const frame = useSafeAreaFrame();
   const dialog = useDialog();
   const moving = useIsMoving();
   const keyboardVisible = useKeyboardVisible();
@@ -168,6 +170,8 @@ function Conversation({ onConsentLost }: { onConsentLost: () => void }) {
   const [failure, setFailure] = useState<LigeirinFailure | null>(null);
   const [lastRequest, setLastRequest] = useState<LigeirinRequest | null>(null);
   const [revoking, setRevoking] = useState(false);
+  // Altura da conversa (abaixo do header); começa igual à tela, offset zero.
+  const [areaHeight, setAreaHeight] = useState(frame.height);
 
   useEffect(() => {
     mounted.current = true;
@@ -255,9 +259,14 @@ function Conversation({ onConsentLost }: { onConsentLost: () => void }) {
     <KeyboardAvoidingView
       style={[styles.flex, { backgroundColor: colors.background }]}
       behavior="padding"
-      keyboardVerticalOffset={
-        Platform.OS === 'ios' ? insets.top + IOS_HEADER_HEIGHT : 0
-      }
+      // O KeyboardAvoidingView compara a própria altura com o topo do teclado
+      // na tela, mas não sabe o que tem acima dele (header e, no edge-to-edge,
+      // a status bar). O offset é esse espaço. No Android edge-to-edge o
+      // adjustResize não encolhe mais a janela: com offset 0 o campo ficava
+      // atrás do teclado. Se a janela encolher (sem edge-to-edge), a conta
+      // dá zero de padding, sem empurrar duas vezes.
+      keyboardVerticalOffset={frame.height - areaHeight}
+      onLayout={event => setAreaHeight(event.nativeEvent.layout.height)}
     >
       <ScrollView
         ref={scrollRef}

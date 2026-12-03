@@ -25,6 +25,8 @@ const HIDDEN_ON = new Set([
   'AccidentForm',
   'AccidentConsent',
   'ThreeB',
+  // Apresentação do Ligeirin: o SOS cobria o "Próximo"/"Começar".
+  'LigeirinIntro',
 ]);
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);

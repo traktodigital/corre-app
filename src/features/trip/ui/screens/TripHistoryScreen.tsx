@@ -26,7 +26,7 @@ import {
 } from '../../../../shared/ui';
 import { useSession } from '../../../auth';
 import { listDeliveryApps } from '../../data/tripRepository';
-import { groupByMonth, type TripListItem } from '../../domain';
+import { formatKmValue, groupByMonth, type TripListItem } from '../../domain';
 import { tripQueryKeys } from '../queryKeys';
 import { useTripHistory, type HistoryStatus } from '../useTripHistory';
 
@@ -146,7 +146,7 @@ const TripRow = memo(function TripRowCard({
             style={[styles.km, { color: colors.highlight }]}
             numberOfLines={1}
           >
-            {trip.km.toFixed(1).replace('.', ',')}
+            {formatKmValue(trip.km)}
             <RNText style={styles.unit}>KM</RNText>
           </Text>
           <Text variant="caption" tone="muted" numberOfLines={1}>

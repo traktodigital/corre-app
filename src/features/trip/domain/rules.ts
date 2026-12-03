@@ -139,9 +139,14 @@ export function validateEnd(input: {
   return null;
 }
 
+// Arredonda como o banco (round(km, 1), metade pra cima): 2,55 vira 2,6. Só o
+// toFixed dava 2,5, porque 2.55 em ponto flutuante é 2,5499…
+export function formatKmValue(km: number | null | undefined): string {
+  return (Math.round((km ?? 0) * 10) / 10).toFixed(1).replace('.', ',');
+}
+
 export function formatKm(km: number | null | undefined): string {
-  const value = km ?? 0;
-  return `${value.toFixed(1).replace('.', ',')} km`;
+  return `${formatKmValue(km)} km`;
 }
 
 export function formatDuration(ms: number): string {

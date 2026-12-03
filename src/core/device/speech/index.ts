@@ -8,10 +8,17 @@ const NATIVE_UNAVAILABLE = 'unavailable';
 const AVAILABILITY_TIMEOUT_MS = 10_000;
 const MIN_SPEAK_WAIT_MS = 20_000;
 const SPEAK_WAIT_PER_CHAR_MS = 150;
+// Folga para a voz começar: subir o motor de TTS leva até 8 s no nativo e,
+// no emulador, a fala levou ~7 s para sair. Sem ela, essa demora comia o
+// prazo da fala e o fim era cortado. O prazo total segue sendo o teto.
+const SPEAK_START_WAIT_MS = 15_000;
 const TIMED_OUT = Symbol('timed_out');
 
 export function speakTimeoutMs(text: string): number {
-  return Math.max(MIN_SPEAK_WAIT_MS, text.length * SPEAK_WAIT_PER_CHAR_MS);
+  return (
+    SPEAK_START_WAIT_MS +
+    Math.max(MIN_SPEAK_WAIT_MS, text.length * SPEAK_WAIT_PER_CHAR_MS)
+  );
 }
 
 function errorCode(error: unknown): string | null {

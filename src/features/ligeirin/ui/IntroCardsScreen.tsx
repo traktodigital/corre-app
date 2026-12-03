@@ -9,6 +9,7 @@ import Volume2 from 'lucide-react-native/icons/volume-2';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LEITURA_FOTO_ATIVA } from '../../../core/config/flags';
 import {
   isSpeechAvailable,
   speak,
@@ -62,7 +63,8 @@ const CARDS: IntroCard[] = [
     title: 'Só os números da jornada',
     body: 'Para a inteligência artificial vão só os números do seu dia. Nome, CPF, telefone, placa e localização não vão. A foto só vai para a inteligência artificial quando você pede a leitura. Você pode revogar essa permissão quando quiser.',
   },
-];
+  // Com a leitura de foto desligada (flags.ts), o card dela não aparece.
+].filter(item => LEITURA_FOTO_ATIVA || item.key !== 'photo');
 
 type Navigation = { canGoBack: () => boolean; goBack: () => void };
 
@@ -239,7 +241,19 @@ export function IntroCardsScreen({
             {card.body}
           </Text>
         </View>
+      </ScrollView>
 
+      <View
+        style={[
+          styles.footer,
+          {
+            paddingHorizontal: layout.screenPadding,
+            maxWidth: layout.maxWidth,
+          },
+        ]}
+      >
+        {/* Fora do ScrollView: com texto longo o botão ficava abaixo da dobra
+            (altura visível zero nos cards 1 e 5). Aqui ele sempre aparece. */}
         {voice ? (
           <Button
             title={isSpeaking ? 'Parar' : 'Ouvir'}
@@ -258,17 +272,6 @@ export function IntroCardsScreen({
             style={styles.listen}
           />
         ) : null}
-      </ScrollView>
-
-      <View
-        style={[
-          styles.footer,
-          {
-            paddingHorizontal: layout.screenPadding,
-            maxWidth: layout.maxWidth,
-          },
-        ]}
-      >
         <View style={styles.dots} accessibilityElementsHidden>
           {CARDS.map((item, position) => (
             <View

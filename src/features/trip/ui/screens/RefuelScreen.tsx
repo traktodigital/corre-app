@@ -185,26 +185,6 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
           {receiptWarning}
         </Text>
       ) : null}
-      {askedForReceipt && !receipt ? (
-        <Card style={[styles.nudge, { borderColor: colors.warning }]}>
-          <View style={styles.row}>
-            <Receipt size={18} color={colors.warning} />
-            <Text variant="title">Sem o cupom, rapaz?</Text>
-          </View>
-          <Text variant="small">
-            É o cupom que transforma o abastecimento em dado de verdade. Com ele
-            dá pra saber o preço real do posto e pegar consumo fora do normal na
-            sua moto. Pede pro frentista, leva 10 segundos.
-          </Text>
-          <Button
-            title="Registrar sem cupom"
-            variant="ghost"
-            size="sm"
-            onPress={() => save(true)}
-            disabled={submitting}
-          />
-        </Card>
-      ) : null}
       <PhotoField
         title="Odômetro"
         hint="O painel mostrando o km agora."
@@ -264,6 +244,27 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
         />
       </View>
 
+      {/* Junto do salvar: no topo do formulário o aviso ficava fora da tela. */}
+      {askedForReceipt && !receipt ? (
+        <Card style={[styles.nudge, { borderColor: colors.warning }]}>
+          <View style={styles.row}>
+            <Receipt size={18} color={colors.warning} />
+            <Text variant="title">Sem o cupom, rapaz?</Text>
+          </View>
+          <Text variant="small">
+            É o cupom que transforma o abastecimento em dado de verdade. Com ele
+            dá pra saber o preço real do posto e pegar consumo fora do normal na
+            sua moto. Pede pro frentista, leva 10 segundos.
+          </Text>
+          <Button
+            title="Registrar sem cupom"
+            variant="ghost"
+            size="sm"
+            onPress={() => save(true)}
+            disabled={submitting}
+          />
+        </Card>
+      ) : null}
       {error ? <InlineError text={error} /> : null}
       <Button
         title="Salvar abastecimento"

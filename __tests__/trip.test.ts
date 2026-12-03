@@ -4,6 +4,7 @@ import {
   formatClock,
   formatDuration,
   formatKm,
+  formatKmValue,
   groupByMonth,
   locationCell,
   parseBrazilianNumber,
@@ -88,6 +89,10 @@ describe('jornada: formatação', () => {
   it('km e duração', () => {
     expect(formatKm(42.36)).toBe('42,4 km');
     expect(formatKm(null)).toBe('0,0 km');
+    // Mesmo arredondamento do banco (resumo e Início): o toFixed dava 2,5.
+    expect(formatKm(2.55)).toBe('2,6 km');
+    expect(formatKmValue(2.55)).toBe('2,6');
+    expect(formatKmValue(1.15)).toBe('1,2');
     expect(formatDuration(72 * 60_000)).toBe('1h 12min');
     expect(formatDuration(5 * 60_000)).toBe('5min');
   });
