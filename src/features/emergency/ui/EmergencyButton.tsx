@@ -27,6 +27,8 @@ const HIDDEN_ON = new Set([
   'ThreeB',
   // Apresentação do Ligeirin: o SOS cobria o "Próximo"/"Começar".
   'LigeirinIntro',
+  // Meus dados: formulário curto fora da rua; o SOS encostava no "Salvar".
+  'EditProfile',
 ]);
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);

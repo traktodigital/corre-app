@@ -6,7 +6,7 @@ import ShieldCheck from 'lucide-react-native/icons/shield-check';
 import Square from 'lucide-react-native/icons/square';
 import UserRound from 'lucide-react-native/icons/user-round';
 import Volume2 from 'lucide-react-native/icons/volume-2';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { ComponentRef, useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LEITURA_FOTO_ATIVA } from '../../../core/config/flags';
@@ -17,6 +17,7 @@ import {
 } from '../../../core/device/speech';
 import { alpha, useTheme } from '../../../shared/theme';
 import { Button, Text } from '../../../shared/ui';
+import { useSession } from '../../auth';
 import { markIntroSeen } from './introStorage';
 
 type IntroCard = {
@@ -61,7 +62,10 @@ const CARDS: IntroCard[] = [
     icon: ShieldCheck,
     eyebrow: 'Seus dados',
     title: 'Só os números da jornada',
-    body: 'Para a inteligência artificial vão só os números do seu dia. Nome, CPF, telefone, placa e localização não vão. A foto só vai para a inteligência artificial quando você pede a leitura. Você pode revogar essa permissão quando quiser.',
+    // Com a leitura de foto desligada (flags.ts), não fala em foto.
+    body: LEITURA_FOTO_ATIVA
+      ? 'Para a inteligência artificial vão só os números do seu dia. Nome, CPF, telefone, placa e localização não vão. A foto só vai para a inteligência artificial quando você pede a leitura. Você pode revogar essa permissão quando quiser.'
+      : 'Para a inteligência artificial vão só os números do seu dia. Nome, CPF, telefone, placa e localização não vão. Você pode revogar essa permissão quando quiser.',
   },
   // Com a leitura de foto desligada (flags.ts), o card dela não aparece.
 ].filter(item => LEITURA_FOTO_ATIVA || item.key !== 'photo');
@@ -77,6 +81,9 @@ export function IntroCardsScreen({
 }) {
   const { colors, radius, layout } = useTheme();
   const insets = useSafeAreaInsets();
+  const { user } = useSession();
+  const userId = user?.id ?? null;
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [index, setIndex] = useState(0);
   const [voice, setVoice] = useState(false);
   const [speakingKey, setSpeakingKey] = useState<string | null>(null);
@@ -134,6 +141,9 @@ export function IntroCardsScreen({
   const goTo = useCallback(
     (next: number) => {
       silence();
+      // O ScrollView é o mesmo para todos os cards: sem isso o próximo card
+      // abria na rolagem do anterior, com a ilustração cortada.
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
       setIndex(Math.max(0, Math.min(CARDS.length - 1, next)));
     },
     [silence],
@@ -145,7 +155,9 @@ export function IntroCardsScreen({
     }
     setFinishing(true);
     silence();
-    await markIntroSeen();
+    if (userId) {
+      await markIntroSeen(userId);
+    }
     if (!mounted.current) {
       return;
     }
@@ -155,7 +167,7 @@ export function IntroCardsScreen({
     } else if (navigation?.canGoBack()) {
       navigation.goBack();
     }
-  }, [finishing, navigation, onFinish, silence]);
+  }, [finishing, navigation, onFinish, silence, userId]);
 
   const isSpeaking = speakingKey === card.key;
 
@@ -197,8 +209,12 @@ export function IntroCardsScreen({
         )}
       </View>
 
+      {/* Em 1080x1920 o corpo mostra poucas linhas: a barra de rolagem fica
+          visível (no Android ela some sozinha) para indicar que tem mais. */}
       <ScrollView
+        ref={scrollRef}
         style={styles.flex}
+        persistentScrollbar
         contentContainerStyle={[
           styles.content,
           {

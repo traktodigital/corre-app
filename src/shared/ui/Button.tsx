@@ -56,7 +56,10 @@ export function Button({
     },
   }[variant];
 
-  const isDisabled = disabled || loading;
+  // Sempre booleano: com `undefined` o Pressable não manda `disabled` no
+  // accessibilityState e o Android mantém o enabled=false do loading anterior
+  // (o TalkBack anunciava "desativado" no "Parar" da narração).
+  const isDisabled = Boolean(disabled || loading);
 
   return (
     <Pressable

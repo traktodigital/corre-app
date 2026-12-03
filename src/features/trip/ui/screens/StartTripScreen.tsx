@@ -121,6 +121,13 @@ export function StartTripScreen({ navigation }: ScreenProps<'StartTrip'>) {
     suggested.clear('odometer');
   }
 
+  // Sem limpar, "Falta a foto do painel..." ficava na tela depois de anexar até
+  // o próximo Começar (que valida tudo de novo).
+  function changePhoto(file: LocalFile) {
+    setPhoto(file);
+    setError(null);
+  }
+
   function changeTankLevel(value: number) {
     setTankLevel(tankLevel === value ? null : value);
     suggested.clear('tankLevel');
@@ -210,7 +217,7 @@ export function StartTripScreen({ navigation }: ScreenProps<'StartTrip'>) {
           title="Foto do painel"
           hint="Com o odômetro e o marcador de combustível aparecendo."
           photo={photo}
-          onPhoto={setPhoto}
+          onPhoto={changePhoto}
         />
         {photo && user ? (
           <ReadPhotoButton
