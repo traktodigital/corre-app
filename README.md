@@ -53,8 +53,7 @@ Checagens: `npx tsc --noEmit`, `npm run lint`, `npm test`.
    Saída: `android/app/build/outputs/bundle/release/app-release.aab`.
 
 3. No Play Console, informe a URL de exclusão de conta:
-   `<SITE_URL>/excluir-conta`. **Pendente:** a página ainda não existe no site;
-   depois de criada, reative "Excluir minha conta" em `features/profile/screen.tsx`.
+   `<SITE_URL>/excluir-conta` (https://www.soucorre.com.br/excluir-conta).
 
 Funcionalidades fora da Fase 1 ficam comentadas no código:
 `rg "FORA DA FASE 1|NÃO CONECTADO" src`.

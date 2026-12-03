@@ -22,6 +22,7 @@ jobs:
             SITE_URL: 'https://www.soucorre.com.br',
             SUPABASE_URL: 'https://ci.supabase.co',
             SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_ci',
+            LIGEIRIN_URL: 'https://ligeirin.ci.invalid',
           };
           TS
       - run: npx tsc --noEmit
@@ -52,3 +53,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docs/backend/teste/rodar.sh
+
+  functions:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: supabase/functions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno lint
+      - run: deno check ligeirin/index.ts ligeirin-foto/index.ts ligeirin-excluir/index.ts
+      - run: deno test

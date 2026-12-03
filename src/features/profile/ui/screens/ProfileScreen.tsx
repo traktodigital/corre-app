@@ -1,3 +1,4 @@
+import { CLUBE_ATIVO } from '../../../../core/config/flags';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import ClipboardCheck from 'lucide-react-native/icons/clipboard-check';
@@ -32,6 +33,7 @@ import { firstName, useSession } from '../../../auth';
 import { ThreeBConsentAction } from '../../../accident';
 import { clearCardCache } from '../../../wallet';
 import { fetchSavings } from '../../../club';
+import { requestAssistantDataDeletion } from '../../../ligeirin';
 import {
   deleteMyAccount,
   fetchProfile,
@@ -83,6 +85,7 @@ export function ProfileScreen() {
   }
 
   async function deleteAccount() {
+    await requestAssistantDataDeletion();
     try {
       await deleteMyAccount();
     } catch {
@@ -175,11 +178,13 @@ export function ProfileScreen() {
           label="Contato de emergência"
           onPress={() => navigation.navigate('EmergencyContact')}
         />
-        <ProfileAction
-          icon={History}
-          label="Histórico de resgates"
-          onPress={() => navigation.navigate('RedemptionHistory')}
-        />
+        {CLUBE_ATIVO ? (
+          <ProfileAction
+            icon={History}
+            label="Histórico de resgates"
+            onPress={() => navigation.navigate('RedemptionHistory')}
+          />
+        ) : null}
         <ProfileAction
           icon={ShieldCheck}
           label="Política de privacidade"

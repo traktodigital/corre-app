@@ -180,6 +180,7 @@ final class TripTracker: NSObject, CLLocationManagerDelegate {
       "lng": location.coordinate.longitude,
       "accuracy": location.horizontalAccuracy,
       "time": location.timestamp.timeIntervalSince1970 * 1000,
+      "speed": location.speed,
     ])
   }
 

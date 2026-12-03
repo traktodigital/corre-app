@@ -40,6 +40,7 @@ import {
   EmergencyScreen,
 } from '../features/emergency';
 import { HomeScreen } from '../features/home';
+import { ChatScreen, IntroCardsScreen } from '../features/ligeirin';
 import { EditProfileScreen, ProfileScreen } from '../features/profile';
 import {
   EndTripScreen,
@@ -197,6 +198,16 @@ function RootNavigator() {
             name="ThreeB"
             component={ThreeBScreen}
             options={comHeader('3B Indenizações')}
+          />
+          <Stack.Screen
+            name="LigeirinChat"
+            component={ChatScreen}
+            options={comHeader('Seu Ligeirin')}
+          />
+          <Stack.Screen
+            name="LigeirinIntro"
+            component={IntroCardsScreen}
+            options={{ presentation: 'fullScreenModal' }}
           />
         </>
       ) : (

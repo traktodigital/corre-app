@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { LucideIcon } from 'lucide-react-native';
+import Bot from 'lucide-react-native/icons/bot';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import ClipboardCheck from 'lucide-react-native/icons/clipboard-check';
 import Gift from 'lucide-react-native/icons/gift';
@@ -8,6 +9,7 @@ import IdCard from 'lucide-react-native/icons/id-card';
 import Store from 'lucide-react-native/icons/store';
 
 import type { RootNav } from '../../../app/navigation';
+import { CLUBE_ATIVO } from '../../../core/config/flags';
 import { Screen, TabKey } from '../../../shared/layout';
 import {
   Card,
@@ -29,10 +31,14 @@ import {
   PartnerCard,
 } from '../../club';
 
-const shortcuts: { label: string; icon: LucideIcon; tab: TabKey }[] = [
+const allShortcuts: { label: string; icon: LucideIcon; tab: TabKey }[] = [
   { label: 'Benefícios', icon: Gift, tab: 'benefits' },
   { label: 'Carteirinha', icon: IdCard, tab: 'wallet' },
 ];
+
+const shortcuts = allShortcuts.filter(
+  item => CLUBE_ATIVO || item.tab !== 'benefits',
+);
 
 export function HomeScreen({
   onSelectTab,
@@ -44,13 +50,16 @@ export function HomeScreen({
   const { user, managedAssociationIds } = useSession();
   const userId = user?.id ?? null;
 
-  const savings = useQuery(userId ? `savings:${userId}` : null, () =>
-    fetchSavings(userId!),
+  const savings = useQuery(
+    CLUBE_ATIVO && userId ? `savings:${userId}` : null,
+    () => fetchSavings(userId!),
   );
-  const offers = useQuery('featured-offers', listFeaturedOffers, {
-    staleMs: STALE.catalog,
-  });
-  const partners = useQuery('partners', listPartners, {
+  const offers = useQuery(
+    CLUBE_ATIVO ? 'featured-offers' : null,
+    listFeaturedOffers,
+    { staleMs: STALE.catalog },
+  );
+  const partners = useQuery(CLUBE_ATIVO ? 'partners' : null, listPartners, {
     staleMs: STALE.catalog,
   });
 
@@ -67,31 +76,52 @@ export function HomeScreen({
       <Card padding={20} glowing>
         <Text variant="h1">Olá, {firstName(user)}!</Text>
         <Text variant="small" tone="muted">
-          Bom corre hoje. Bora economizar?
+          {CLUBE_ATIVO ? 'Bom corre hoje. Bora economizar?' : 'Bom corre hoje.'}
         </Text>
 
-        <View
-          style={[
-            styles.savings,
-            {
-              borderRadius: radius['2xl'],
-              backgroundColor: alpha(palette.black, 0.6),
-            },
-          ]}
-        >
-          <Text variant="small" tone="muted">
-            Você já economizou
-          </Text>
-          <Text variant="hero" tone="highlight">
-            {formatCurrency(savings.data?.total ?? 0)}
-          </Text>
-          <Text variant="caption" tone="muted" style={styles.mt1}>
-            {user
-              ? 'Soma dos descontos já validados no balcão'
-              : 'Crie sua conta pra começar a somar seus descontos'}
-          </Text>
-        </View>
+        {CLUBE_ATIVO ? (
+          <View
+            style={[
+              styles.savings,
+              {
+                borderRadius: radius['2xl'],
+                backgroundColor: alpha(palette.black, 0.6),
+              },
+            ]}
+          >
+            <Text variant="small" tone="muted">
+              Você já economizou
+            </Text>
+            <Text variant="hero" tone="highlight">
+              {formatCurrency(savings.data?.total ?? 0)}
+            </Text>
+            <Text variant="caption" tone="muted" style={styles.mt1}>
+              {user
+                ? 'Soma dos descontos já validados no balcão'
+                : 'Crie sua conta pra começar a somar seus descontos'}
+            </Text>
+          </View>
+        ) : null}
       </Card>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Seu Ligeirin: converse sobre seus números"
+        onPress={() => navigation.navigate('LigeirinChat')}
+      >
+        <Card style={styles.row}>
+          <IconBox>
+            <Bot size={20} color={colors.highlight} />
+          </IconBox>
+          <View style={styles.flex}>
+            <Text variant="title">Seu Ligeirin</Text>
+            <Text variant="caption" tone="muted">
+              Pergunta sobre seus km, gastos e ganhos do dia
+            </Text>
+          </View>
+          <ChevronRight size={18} color={colors.mutedForeground} />
+        </Card>
+      </Pressable>
 
       {managedAssociationIds.length > 0 ? (
         <Pressable
@@ -139,45 +169,51 @@ export function HomeScreen({
         </View>
       </View>
 
-      <View>
-        <SectionTitle hint="ofertas do clube">Ofertas em destaque</SectionTitle>
-        {offers.loading ? (
-          <ListSkeleton rows={2} />
-        ) : (offers.data ?? []).length === 0 ? (
-          <EmptyState
-            icon={Store}
-            title="Ofertas chegando"
-            description="Os parceiros do clube publicam os descontos aqui."
-          />
-        ) : (
-          <View style={styles.list}>
-            {offers.data!.map(o => (
-              <OfferCard
-                key={o.id}
-                offer={o}
-                onPress={() => navigation.navigate('Offer', { id: o.id })}
+      {CLUBE_ATIVO ? (
+        <>
+          <View>
+            <SectionTitle hint="ofertas do clube">
+              Ofertas em destaque
+            </SectionTitle>
+            {offers.loading ? (
+              <ListSkeleton rows={2} />
+            ) : (offers.data ?? []).length === 0 ? (
+              <EmptyState
+                icon={Store}
+                title="Ofertas chegando"
+                description="Os parceiros do clube publicam os descontos aqui."
               />
-            ))}
+            ) : (
+              <View style={styles.list}>
+                {offers.data!.map(o => (
+                  <OfferCard
+                    key={o.id}
+                    offer={o}
+                    onPress={() => navigation.navigate('Offer', { id: o.id })}
+                  />
+                ))}
+              </View>
+            )}
           </View>
-        )}
-      </View>
 
-      <View>
-        <SectionTitle hint="mais bem avaliados">Parceiros</SectionTitle>
-        {partners.loading ? (
-          <ListSkeleton rows={2} />
-        ) : (partners.data ?? []).length === 0 ? null : (
-          <View style={styles.list}>
-            {partners.data!.slice(0, 3).map(p => (
-              <PartnerCard
-                key={p.id}
-                partner={p}
-                onPress={() => navigation.navigate('Partner', { id: p.id })}
-              />
-            ))}
+          <View>
+            <SectionTitle hint="mais bem avaliados">Parceiros</SectionTitle>
+            {partners.loading ? (
+              <ListSkeleton rows={2} />
+            ) : (partners.data ?? []).length === 0 ? null : (
+              <View style={styles.list}>
+                {partners.data!.slice(0, 3).map(p => (
+                  <PartnerCard
+                    key={p.id}
+                    partner={p}
+                    onPress={() => navigation.navigate('Partner', { id: p.id })}
+                  />
+                ))}
+              </View>
+            )}
           </View>
-        )}
-      </View>
+        </>
+      ) : null}
     </Screen>
   );
 }

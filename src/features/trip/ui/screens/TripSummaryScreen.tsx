@@ -31,6 +31,7 @@ import {
   readRouteFile,
 } from '../../data/tripRepository';
 import { formatClock, type TripPeriod } from '../../domain';
+import { NarrateDayButton } from '../../../ligeirin';
 import { RouteMap } from '../components/RouteMap';
 import { tripQueryKeys } from '../queryKeys';
 
@@ -194,6 +195,7 @@ export function TripSummaryScreen({
             )
           ) : (
             <>
+              <NarrateDayButton />
               <Text variant="h2">Detalhes da jornada</Text>
               <Card padding={20} style={styles.card}>
                 <View style={styles.row}>

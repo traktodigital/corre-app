@@ -14,5 +14,9 @@ module.exports = {
       '<rootDir>/node_modules/react-native/src/asset-registry.js',
   },
   setupFiles: ['<rootDir>/jest.setup.js'],
-  modulePathIgnorePatterns: ['<rootDir>/goias-delivery-link'],
+  modulePathIgnorePatterns: [
+    '<rootDir>/goias-delivery-link',
+    '<rootDir>/supabase',
+  ],
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/supabase/'],
 };

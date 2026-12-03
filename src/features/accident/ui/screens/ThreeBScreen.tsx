@@ -7,6 +7,7 @@ import { Screen } from '../../../../shared/layout';
 import { useTheme } from '../../../../shared/theme';
 import { Button, Card, Text } from '../../../../shared/ui';
 import { THREE_B } from '../../domain';
+import { ThreeBVideo } from '../ThreeBVideo';
 
 const logo = require('../../../../assets/partners/3b-logo.png');
 
@@ -31,6 +32,8 @@ export function ThreeBScreen({ navigation }: ScreenProps<'ThreeB'>) {
             accessibilityLabel="Logo da 3B Indenizações"
           />
         </View>
+
+        <ThreeBVideo />
 
         <Text>{THREE_B.description}</Text>
 

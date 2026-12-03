@@ -1,10 +1,38 @@
 import type { Fuel } from './types';
 
-const MAX_ODOMETER = 999_999;
-const MAX_REFUEL_PRICE = 2000;
-const MAX_REFUEL_LITERS = 100;
+export const MAX_ODOMETER = 999_999;
+export const MAX_REFUEL_PRICE = 2000;
+export const MAX_REFUEL_LITERS = 100;
 const MAX_DAILY_KM = 1500;
-const MAX_APP_EARNING = 5000;
+export const MAX_APP_EARNING = 5000;
+
+const CELL_DEGREES = 0.01; // ~1,1 km de lado em Goiás (ADR-0002 §6b)
+const CELL_MAX_AGE_MS = 30 * 60_000;
+const CELL_MAX_ACCURACY_M = 500;
+
+// Região aproximada para a inteligência coletiva: só a célula, nunca a coordenada.
+// Posição velha ou imprecisa vira null: célula errada é pior que célula vazia.
+export function locationCell(
+  location: {
+    lat: number;
+    lng: number;
+    accuracy: number | null;
+    time: number | null;
+  } | null,
+  now: number,
+): string | null {
+  if (
+    !location ||
+    location.time === null ||
+    now - location.time > CELL_MAX_AGE_MS ||
+    (location.accuracy !== null && location.accuracy > CELL_MAX_ACCURACY_M)
+  ) {
+    return null;
+  }
+  const snap = (degrees: number) =>
+    (Math.floor(degrees / CELL_DEGREES) * CELL_DEGREES).toFixed(2);
+  return `${snap(location.lat)},${snap(location.lng)}`;
+}
 
 function digitsToNumber(text: string): number | null {
   const digits = text.replace(/\D/g, '');

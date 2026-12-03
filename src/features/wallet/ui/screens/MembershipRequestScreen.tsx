@@ -1,3 +1,4 @@
+import { CLUBE_ATIVO } from '../../../../core/config/flags';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Check from 'lucide-react-native/icons/check';
@@ -161,7 +162,11 @@ export function MembershipRequestScreen({
         <EmptyState
           icon={ClipboardCheck}
           title="Seu pedido está na fila"
-          description="A diretoria vai analisar. Enquanto isso, aproveite os benefícios abertos do clube."
+          description={
+            CLUBE_ATIVO
+              ? 'A diretoria vai analisar. Enquanto isso, aproveite os benefícios abertos do clube.'
+              : 'A diretoria vai analisar o seu pedido.'
+          }
           action={<Button title="Voltar" onPress={() => navigation.goBack()} />}
         />
       </Screen>

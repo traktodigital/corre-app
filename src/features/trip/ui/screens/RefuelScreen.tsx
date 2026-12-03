@@ -13,8 +13,18 @@ import {
   Text,
 } from '../../../../shared/ui';
 import { useQuery } from '../../../../shared/hooks/useQuery';
+import { todayInBrasilia } from '../../../../shared/date';
 import { useTheme } from '../../../../shared/theme';
 import { useSession } from '../../../auth';
+import {
+  ReadPhotoButton,
+  receiptDateWarning,
+  receiptPatch,
+  suggestedLabel,
+  useSuggestedFields,
+  type PhotoSuggestion,
+  type ReceiptFields,
+} from '../../../ligeirin';
 import {
   createRefuel,
   fetchOpenTrip,
@@ -28,6 +38,8 @@ import {
 } from '../../domain';
 import { PhotoField } from '../components/PhotoField';
 import { tripQueryKeys } from '../queryKeys';
+
+type UploadedFile = { uri: string; path: string };
 
 export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
   const { tripId } = route.params;
@@ -49,6 +61,53 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
   const [askedForReceipt, setAskedForReceipt] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const suggested = useSuggestedFields();
+  const [uploadedReceipt, setUploadedReceipt] = useState<UploadedFile | null>(
+    null,
+  );
+  const [receiptWarning, setReceiptWarning] = useState<string | null>(null);
+
+  async function uploadReceiptForReading(): Promise<string> {
+    if (!user || !receipt) {
+      throw new Error('missing_receipt');
+    }
+    if (uploadedReceipt?.uri === receipt.uri) {
+      return uploadedReceipt.path;
+    }
+    const path = await uploadTripFile(user.id, tripId, 'cupom', receipt);
+    setUploadedReceipt({ uri: receipt.uri, path });
+    return path;
+  }
+
+  function applyReceiptSuggestion(suggestion: PhotoSuggestion): number {
+    if (suggestion.kind !== 'receipt') {
+      return 0;
+    }
+    const patch = receiptPatch({ price, liters, station }, suggestion);
+    if (patch.price !== undefined) {
+      setPrice(patch.price);
+    }
+    if (patch.liters !== undefined) {
+      setLiters(patch.liters);
+    }
+    if (patch.station !== undefined) {
+      setStation(patch.station);
+    }
+    setReceiptWarning(receiptDateWarning(suggestion, todayInBrasilia()));
+    const keys = Object.keys(patch);
+    suggested.mark(keys);
+    return keys.length;
+  }
+
+  function edit(field: keyof ReceiptFields, set: (text: string) => void) {
+    return (text: string) => {
+      set(text);
+      suggested.clear(field);
+    };
+  }
+
+  const suggestedBorder = (field: keyof ReceiptFields) =>
+    suggested.has(field) ? { borderColor: colors.warning } : undefined;
 
   async function save(withoutReceipt: boolean) {
     const invalid = validateRefuel({
@@ -72,7 +131,9 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
     try {
       const [receiptPath, odometerPath, gaugePath] = await Promise.all([
         receipt
-          ? uploadTripFile(user.id, tripId, 'cupom', receipt)
+          ? uploadedReceipt?.uri === receipt.uri
+            ? Promise.resolve(uploadedReceipt.path)
+            : uploadTripFile(user.id, tripId, 'cupom', receipt)
           : Promise.resolve(null),
         uploadTripFile(user.id, tripId, 'odometro', odometerPhoto),
         uploadTripFile(user.id, tripId, 'marcador', gauge),
@@ -107,8 +168,23 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
         onPhoto={file => {
           setReceipt(file);
           setAskedForReceipt(false);
+          setReceiptWarning(null);
         }}
       />
+      {receipt && user ? (
+        <ReadPhotoButton
+          key={receipt.uri}
+          kind="receipt"
+          upload={uploadReceiptForReading}
+          onSuggestion={applyReceiptSuggestion}
+          disabled={submitting}
+        />
+      ) : null}
+      {receiptWarning ? (
+        <Text variant="small" tone="warning">
+          {receiptWarning}
+        </Text>
+      ) : null}
       {askedForReceipt && !receipt ? (
         <Card style={[styles.nudge, { borderColor: colors.warning }]}>
           <View style={styles.row}>
@@ -157,18 +233,20 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
           />
         </View>
         <Input
-          label="Valor pago (R$)"
+          label={suggestedLabel('Valor pago (R$)', suggested.has('price'))}
           keyboardType="decimal-pad"
           value={price}
-          onChangeText={setPrice}
+          onChangeText={edit('price', setPrice)}
           placeholder="Ex.: 30,00"
+          style={suggestedBorder('price')}
         />
         <Input
-          label="Litros"
+          label={suggestedLabel('Litros', suggested.has('liters'))}
           keyboardType="decimal-pad"
           value={liters}
-          onChangeText={setLiters}
+          onChangeText={edit('liters', setLiters)}
           placeholder="Ex.: 5,12"
+          style={suggestedBorder('liters')}
         />
         <Input
           label="Km no odômetro"
@@ -178,10 +256,11 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
           maxLength={7}
         />
         <Input
-          label="Posto (opcional)"
+          label={suggestedLabel('Posto (opcional)', suggested.has('station'))}
           value={station}
-          onChangeText={setStation}
+          onChangeText={edit('station', setStation)}
           maxLength={120}
+          style={suggestedBorder('station')}
         />
       </View>
 

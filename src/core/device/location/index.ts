@@ -90,6 +90,8 @@ export type LastLocation = {
   lat: number;
   lng: number;
   accuracy: number | null;
+  time: number | null;
+  speed: number | null;
 };
 
 export async function getLastLocation(): Promise<LastLocation | null> {
@@ -109,7 +111,14 @@ export async function getLastLocation(): Promise<LastLocation | null> {
       typeof raw.accuracy === 'number' && raw.accuracy >= 0
         ? raw.accuracy
         : null;
-    return { lat: raw.lat, lng: raw.lng, accuracy };
+    const time = typeof raw.time === 'number' && raw.time > 0 ? raw.time : null;
+    const speed =
+      typeof raw.speed === 'number' &&
+      Number.isFinite(raw.speed) &&
+      raw.speed >= 0
+        ? raw.speed
+        : null;
+    return { lat: raw.lat, lng: raw.lng, accuracy, time, speed };
   } catch {
     return null;
   }

@@ -1,7 +1,9 @@
 import { supabase } from '../../../core/supabase/client';
 import type { LocalFile } from '../../../core/device/types';
+import { getLastLocation } from '../../../core/device/location';
 import { todayInBrasilia } from '../../../shared/date';
 import {
+  locationCell,
   parseRoute,
   type DeliveryApp,
   type Fuel,
@@ -161,6 +163,10 @@ export async function uploadTripFile(
   return path;
 }
 
+async function currentCell(): Promise<string | null> {
+  return locationCell(await getLastLocation(), Date.now());
+}
+
 export async function openTrip(input: NewTrip): Promise<string> {
   let tripId: string;
   const { data, error } = await supabase
@@ -169,6 +175,7 @@ export async function openTrip(input: NewTrip): Promise<string> {
       combustivel: FUEL_TO_DB[input.fuel],
       odometro_inicio: input.odometer,
       nivel_tanque_inicio: input.tankLevel,
+      celula: await currentCell(),
     })
     .select('id')
     .single();
@@ -213,6 +220,7 @@ export async function createRefuel(refuel: Refuel) {
     foto_cupom: refuel.receiptPhoto,
     foto_odometro: refuel.odometerPhoto,
     foto_marcador: refuel.gaugePhoto,
+    celula: await currentCell(),
   });
   if (error) {
     throw error;

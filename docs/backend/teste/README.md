@@ -16,6 +16,12 @@ psql -h localhost -p 54329 -U postgres -d corre -f 3-backend.sql
 psql -h localhost -p 54329 -U postgres -d corre -f 4-excluir-minha-conta.sql
 psql -h localhost -p 54329 -U postgres -d corre -f ../partes/8-jornada.sql
 psql -h localhost -p 54329 -U authenticator -d corre -f 5-jornada.sql
+psql -h localhost -p 54329 -U postgres -d corre -f ../partes/10-emergencia.sql
+psql -h localhost -p 54329 -U authenticator -d corre -f 7-emergencia.sql
+psql -h localhost -p 54329 -U postgres -d corre -f ../partes/11-rota-3b.sql
+psql -h localhost -p 54329 -U authenticator -d corre -f 8-rota-3b.sql
+psql -h localhost -p 54329 -U postgres -d corre -f ../partes/12-ligeirin.sql
+psql -h localhost -p 54329 -U authenticator -d corre -f 9-ligeirin.sql
 ```
 
 `5-jornada.sql` (43 checagens): jornada nasce do dono e com horário do servidor,
@@ -31,8 +37,18 @@ Toda linha deve começar com `OK`. Qualquer `FALHA` é brecha.
 Atalho (mesmo comando do CI, `.github/workflows/ci.yml`), com o banco `corre` vazio:
 
 ```sh
-PGHOST=localhost PGPORT=54329 PGDATABASE=corre ./rodar.sh   # espera 156 OK, 0 FALHA
+PGHOST=localhost PGPORT=54329 PGDATABASE=corre ./rodar.sh   # espera 293 OK, 0 FALHA
 ```
+
+`9-ligeirin.sql` (89 checagens, parte 12, ADR-0010): limite diário por usuário (o 31º turno
+e a 21ª foto recusados, contadores separados, virada do dia de Brasília às 03:00 UTC,
+independente do fuso da sessão), `ligeirin_uso` sem grant direto e sem política,
+`comparar_apps` só com jornadas de app único (multi-app e app sem valor ficam fora, dia de
+Brasília nas bordas), `listar_abastecimentos` sem foto/célula/CNPJ/odômetro no pacote,
+consentimento de IA (dar, revogar, checar, versão inexistente ou antiga recusada, texto novo
+pede novo aceite), denúncia de resposta da IA (tamanhos, append-only, só pela RPC, sem
+duplicar o turno, teto de 30 por dia), isolamento entre usuários, anônimo bloqueado e exclusão
+de conta apagando tudo do Ligeirin (a prova do consentimento da 3B fica).
 
 `6-escala.sql` (9 checagens, parte 9): índices, job que expira código vencido e limpa
 token órfão, número da carteirinha pelo contador (inclusive depois de número criado pelo

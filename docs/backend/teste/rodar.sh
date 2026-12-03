@@ -18,10 +18,12 @@ run -U postgres -v ON_ERROR_STOP=1 -f ../partes/10-emergencia.sql > /dev/null 2>
 run -U authenticator -f 7-emergencia.sql > "$out/7.txt"
 run -U postgres -v ON_ERROR_STOP=1 -f ../partes/11-rota-3b.sql > /dev/null 2>&1
 run -U authenticator -f 8-rota-3b.sql > "$out/8.txt"
+run -U postgres -v ON_ERROR_STOP=1 -f ../partes/12-ligeirin.sql > /dev/null 2>&1
+run -U authenticator -f 9-ligeirin.sql > "$out/9.txt"
 run -U postgres -f 6-escala.sql > "$out/6.txt"
 
 ok=$(cat "$out"/*.txt | grep -c '^OK' || true)
 falha=$(cat "$out"/*.txt | grep -c '^FALHA' || true)
 grep -h '^FALHA' "$out"/*.txt || true
 echo "$ok OK, $falha FALHA"
-[ "$falha" -eq 0 ] && [ "$ok" -ge 204 ]
+[ "$falha" -eq 0 ] && [ "$ok" -ge 293 ]
