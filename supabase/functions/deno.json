@@ -1,0 +1,12 @@
+{
+  "lock": false,
+  "nodeModulesDir": "none",
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["deno.window"]
+  },
+  "tasks": {
+    "check": "deno check ligeirin/index.ts ligeirin-foto/index.ts ligeirin-excluir/index.ts",
+    "test": "deno test"
+  }
+}

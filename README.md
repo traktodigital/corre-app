@@ -44,17 +44,32 @@ Checagens: `npx tsc --noEmit`, `npm run lint`, `npm test`.
    Sem essas propriedades o release é assinado com a chave debug — roda
    localmente, mas o Play recusa.
 
-2. Gere o AAB com um `versionCode` maior que o último enviado:
+2. Commite tudo antes do build (o AAB tem que sair de um commit, nunca de
+   mudança solta) e gere o AAB com um `versionCode` maior que o último
+   enviado (veja o último com `git tag -l 'android/*' --sort=-v:refname | head -1`):
 
    ```sh
-   cd android && ./gradlew bundleRelease -PCORRE_VERSION_CODE=2
+   cd android && ./gradlew bundleRelease -PCORRE_VERSION_CODE=11
    ```
 
    Saída: `android/app/build/outputs/bundle/release/app-release.aab`.
+   Sem `-PCORRE_VERSION_CODE` o build sai com versionCode 1 e o Play recusa.
 
 3. No Play Console, informe a URL de exclusão de conta:
-   `<SITE_URL>/excluir-conta`. **Pendente:** a página ainda não existe no site;
-   depois de criada, reative "Excluir minha conta" em `features/profile/screen.tsx`.
+   `<SITE_URL>/excluir-conta` (https://www.soucorre.com.br/excluir-conta).
+
+4. **Todo envio à loja ganha uma tag** no commit que gerou o build, assim
+   que o upload for aceito (qualquer faixa: interna, fechada ou produção):
+
+   ```sh
+   git tag -a android/v1.2.0+10 -m "Android 1.2.0 (versionCode 10) — produção, enviado em 03/12/2026"
+   git push origin android/v1.2.0+10
+   ```
+
+   Formato: `<plataforma>/v<versionName>+<versionCode>` (`ios/v…+<build>`
+   quando houver iOS). A mensagem diz a faixa e a data do envio. Build que não
+   saiu de um commit não ganha tag. Ver as versões enviadas:
+   `git tag -l 'android/*' -n1 --sort=-v:refname`.
 
 ## Release iOS (App Store)
 

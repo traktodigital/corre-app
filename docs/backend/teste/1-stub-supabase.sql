@@ -16,11 +16,13 @@ create extension if not exists pgcrypto;
 create table tokens_carteirinha (token text primary key, associado_id uuid, expira_em timestamptz, criado_em timestamptz default now());
 create table associacoes (id uuid primary key, sigla text, ativa bool default true);
 create table usuarios (id uuid primary key, nome text, email text, cpf text, telefone text, foto_url text, placa text,
-  plano text default 'free', status text default 'ativo');
+  cidade text, uf text, tipo_veiculo text, plano text default 'free', status text default 'ativo');
 create table papeis_usuario (id serial primary key, usuario_id uuid, papel text, associacao_id uuid, parceiro_id uuid, contratante_id uuid);
-create table associados (id serial primary key, usuario_id uuid, associacao_id uuid, status text);
-create table solicitacoes_filiacao (id serial primary key, usuario_id uuid, associacao_id uuid, status text,
-  nome text, cpf text, telefone text, placa text);
+create table associados (id uuid primary key default gen_random_uuid(), usuario_id uuid, associacao_id uuid, status text,
+  numero_carteirinha text, criado_em timestamptz default now());
+create table solicitacoes_filiacao (id uuid primary key default gen_random_uuid(), usuario_id uuid, associacao_id uuid, status text,
+  nome text, cpf text, telefone text, placa text, cidade text, uf text, tipo_veiculo text, observacao text,
+  criado_em timestamptz default now());
 create table parceiros (id uuid primary key, plano text, status text default 'ativo');
 create table ofertas (id uuid primary key, parceiro_id uuid, status text default 'ativa', tipo text default 'desconto_fixo',
   exclusivo_associados bool default false, exclusivo_premium bool default false,
@@ -75,7 +77,7 @@ insert into ofertas (id, parceiro_id, preco_de, preco_por, status, validade_fim,
  ('00000000-0000-0000-0000-0000000000d5','00000000-0000-0000-0000-0000000000e2',null,null,'ativa',null,false,null),
  ('00000000-0000-0000-0000-0000000000d6','00000000-0000-0000-0000-0000000000e2',null,null,'ativa',null,false,null),
  ('00000000-0000-0000-0000-0000000000f2','00000000-0000-0000-0000-0000000000e2',null,null,'pausada',null,false,null),
- ('00000000-0000-0000-0000-0000000000f3','00000000-0000-0000-0000-0000000000e2',null,null,'ativa',current_date - 1,false,null),
+ ('00000000-0000-0000-0000-0000000000f3','00000000-0000-0000-0000-0000000000e2',null,null,'ativa',(now() at time zone 'America/Sao_Paulo')::date - 1,false,null),
  ('00000000-0000-0000-0000-0000000000f4','00000000-0000-0000-0000-0000000000e2',null,null,'ativa',null,true,null),
  ('00000000-0000-0000-0000-0000000000f5','00000000-0000-0000-0000-0000000000e2',null,null,'ativa',null,false,1);
 -- 4 é um código VENCIDO de A na mesma oferta de 1: a migration precisa fechar

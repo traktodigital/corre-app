@@ -6,6 +6,10 @@ buildscript {
         targetSdkVersion = 36
         ndkVersion = "27.1.12297006"
         kotlinVersion = "2.2.0"
+        // react-native-video: só toca o mp4 embutido; sem streaming no APK.
+        useExoplayerSmoothStreaming = false
+        useExoplayerDash = false
+        useExoplayerHls = false
     }
     repositories {
         google()
