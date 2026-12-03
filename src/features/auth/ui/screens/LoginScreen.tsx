@@ -75,7 +75,10 @@ export function LoginScreen({ navigation }: ScreenProps<'Login'>) {
         label="E-mail"
         placeholder="voce@email.com"
         value={email}
-        onChangeText={setEmail}
+        onChangeText={text => {
+          setEmail(text);
+          setError(null);
+        }}
         keyboardType="email-address"
         autoCapitalize="none"
         autoComplete="email"
@@ -88,7 +91,10 @@ export function LoginScreen({ navigation }: ScreenProps<'Login'>) {
         label="Senha"
         placeholder="Sua senha"
         value={password}
-        onChangeText={setPassword}
+        onChangeText={text => {
+          setPassword(text);
+          setError(null);
+        }}
         secureTextEntry
         autoComplete="current-password"
         textContentType="password"

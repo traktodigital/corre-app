@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O tema DayNight desenha a barra escura com o aparelho em modo claro, e o app é sempre escuro. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#80FFFFFF" />
+    <corners android:radius="2dp" />
+    <size android:width="4dp" />
+</shape>

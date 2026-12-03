@@ -7,6 +7,7 @@
         <!-- Fundo da abertura: mesma cor do símbolo CORRE, continua na animação JS. -->
         <item name="android:windowBackground">@color/corre_splash</item>
         <item name="android:statusBarColor">@color/corre_splash</item>
+        <item name="android:scrollbarThumbVertical">@drawable/scrollbar_thumb</item>
     </style>
 
 </resources>
