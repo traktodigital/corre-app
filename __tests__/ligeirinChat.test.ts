@@ -31,6 +31,13 @@ import {
   reportReply,
   requestAssistantDataDeletion,
 } from '../src/features/ligeirin/data/ligeirinRepository';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  hasSeenIntro,
+  introSeenKey,
+  LEGACY_INTRO_SEEN_KEY,
+  markIntroSeen,
+} from '../src/features/ligeirin/ui/introStorage';
 
 const mockInvoke = jest.fn();
 const mockRpc = jest.fn();
@@ -634,5 +641,28 @@ describe('ligeirin: links do consentimento', () => {
 
   it('texto sem link volta inteiro', () => {
     expect(splitLinks('sem link')).toEqual([{ text: 'sem link', url: null }]);
+  });
+});
+
+describe('ligeirin: apresentação marcada por conta', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+  });
+
+  it('a conta que viu não vale para outra no mesmo aparelho', async () => {
+    expect(await hasSeenIntro('conta-a')).toBe(false);
+    expect(await markIntroSeen('conta-a')).toBe(true);
+    expect(await hasSeenIntro('conta-a')).toBe(true);
+    expect(await hasSeenIntro('conta-b')).toBe(false);
+  });
+
+  it('a chave antiga do aparelho passa para a conta atual e sai', async () => {
+    await AsyncStorage.setItem(LEGACY_INTRO_SEEN_KEY, '2026-11-01T10:00:00Z');
+    expect(await hasSeenIntro('conta-a')).toBe(true);
+    expect(await AsyncStorage.getItem(introSeenKey('conta-a'))).toBe(
+      '2026-11-01T10:00:00Z',
+    );
+    expect(await AsyncStorage.getItem(LEGACY_INTRO_SEEN_KEY)).toBeNull();
+    expect(await hasSeenIntro('conta-b')).toBe(false);
   });
 });

@@ -18,6 +18,7 @@ import Hand from 'lucide-react-native/icons/hand';
 import Info from 'lucide-react-native/icons/info';
 import SendHorizontal from 'lucide-react-native/icons/send-horizontal';
 import type { ScreenProps } from '../../../app/navigation';
+import { LEITURA_FOTO_ATIVA } from '../../../core/config/flags';
 import { Screen } from '../../../shared/layout';
 import { useQuery } from '../../../shared/hooks/useQuery';
 import { alpha, palette, useTheme } from '../../../shared/theme';
@@ -56,9 +57,9 @@ const SOS_BUTTON_SPACE = 96;
 const SUMMARY_PROMPT = 'Como foi meu dia?';
 const RETRYABLE: LigeirinFailure[] = ['offline'];
 
-async function shouldShowIntro(): Promise<boolean> {
+async function shouldShowIntro(userId: string): Promise<boolean> {
   try {
-    return !(await hasSeenIntro());
+    return !(await hasSeenIntro(userId));
   } catch {
     return false;
   }
@@ -91,13 +92,16 @@ export function ChatScreen({ navigation }: ScreenProps<'LigeirinChat'>) {
   const [consentOverride, setConsentOverride] = useState<boolean | null>(null);
   const introChecked = useRef(false);
 
+  // A apresentação é por conta (introStorage). Sem conta não há o que marcar:
+  // a tela pede para entrar e a apresentação vem depois, antes do
+  // consentimento, que também é por conta.
   useEffect(() => {
-    if (introChecked.current) {
+    if (introChecked.current || !userId) {
       return;
     }
     introChecked.current = true;
     let active = true;
-    shouldShowIntro().then(show => {
+    shouldShowIntro(userId).then(show => {
       if (active && show) {
         navigation.navigate('LigeirinIntro');
       }
@@ -105,7 +109,7 @@ export function ChatScreen({ navigation }: ScreenProps<'LigeirinChat'>) {
     return () => {
       active = false;
     };
-  }, [navigation]);
+  }, [navigation, userId]);
 
   function changeConsent(value: boolean) {
     setConsentOverride(value);
@@ -244,7 +248,10 @@ function Conversation({ onConsentLost }: { onConsentLost: () => void }) {
   function confirmRevoke() {
     dialog(
       'Desligar o Seu Ligeirin?',
-      'O Ligeirin para de receber os resumos dos seus números e de ler suas fotos. Dá pra ativar de novo quando quiser.',
+      // Com a leitura de foto desligada (flags.ts), não fala em foto.
+      LEITURA_FOTO_ATIVA
+        ? 'O Ligeirin para de receber os resumos dos seus números e de ler suas fotos. Dá pra ativar de novo quando quiser.'
+        : 'O Ligeirin para de receber os resumos dos seus números. Dá pra ativar de novo quando quiser.',
       [
         { text: 'Desligar', style: 'destructive', onPress: revoke },
         { text: 'Cancelar', style: 'cancel' },

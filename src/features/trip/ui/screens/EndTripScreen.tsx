@@ -132,6 +132,13 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
     suggested.clear('odometer');
   }
 
+  // Sem limpar, "Falta a foto do painel." ficava na tela depois de anexar até
+  // o próximo Encerrar (que valida tudo de novo).
+  function changePhoto(file: LocalFile) {
+    setPhoto(file);
+    setError(null);
+  }
+
   function changeAmount(appId: string, amount: string) {
     updateEarning(appId, { amount });
     suggested.clear(amountField(appId));
@@ -261,7 +268,7 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
           title="Foto do painel"
           hint="Com o odômetro aparecendo."
           photo={photo}
-          onPhoto={setPhoto}
+          onPhoto={changePhoto}
         />
         {photo ? (
           <ReadPhotoButton

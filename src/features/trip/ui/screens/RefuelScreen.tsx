@@ -106,6 +106,15 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
     };
   }
 
+  // Sem limpar, "Faltam as fotos..." ficava na tela depois de anexar até o
+  // próximo Salvar (que valida tudo de novo).
+  function changePhoto(set: (file: LocalFile) => void) {
+    return (file: LocalFile) => {
+      set(file);
+      setError(null);
+    };
+  }
+
   const suggestedBorder = (field: keyof ReceiptFields) =>
     suggested.has(field) ? { borderColor: colors.warning } : undefined;
 
@@ -189,13 +198,13 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
         title="Odômetro"
         hint="O painel mostrando o km agora."
         photo={odometerPhoto}
-        onPhoto={setOdometerPhoto}
+        onPhoto={changePhoto(setOdometerPhoto)}
       />
       <PhotoField
         title="Marcador depois de abastecer"
         hint="O ponteiro ou as barrinhas do tanque."
         photo={gauge}
-        onPhoto={setGauge}
+        onPhoto={changePhoto(setGauge)}
       />
 
       <View style={styles.section}>
@@ -256,10 +265,13 @@ export function RefuelScreen({ navigation, route }: ScreenProps<'Refuel'>) {
             dá pra saber o preço real do posto e pegar consumo fora do normal na
             sua moto. Pede pro frentista, leva 10 segundos.
           </Text>
+          {/* Do tamanho do texto, à esquerda: esticado, a borda direita ficava
+              sob o SOS flutuante. */}
           <Button
             title="Registrar sem cupom"
             variant="ghost"
             size="sm"
+            style={styles.skip}
             onPress={() => save(true)}
             disabled={submitting}
           />
@@ -282,5 +294,6 @@ const styles = StyleSheet.create({
   section: { gap: 10 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   nudge: { gap: 8, borderWidth: 1 },
+  skip: { alignSelf: 'flex-start' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });
