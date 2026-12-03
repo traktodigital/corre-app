@@ -6,18 +6,23 @@ import Gift from 'lucide-react-native/icons/gift';
 import Home from 'lucide-react-native/icons/house';
 import User from 'lucide-react-native/icons/user';
 import Wallet from 'lucide-react-native/icons/wallet';
+import { CLUBE_ATIVO } from '../../core/config/flags';
 import { glow, useTheme } from '../theme';
 import { Text } from '../ui/Text';
 
 export type TabKey = 'trip' | 'home' | 'benefits' | 'wallet' | 'profile';
 
-export const tabs: { key: TabKey; label: string; icon: LucideIcon }[] = [
+const allTabs: { key: TabKey; label: string; icon: LucideIcon }[] = [
   { key: 'trip', label: 'Entregas', icon: Bike },
   { key: 'home', label: 'Início', icon: Home },
   { key: 'benefits', label: 'Benefícios', icon: Gift },
   { key: 'wallet', label: 'Carteira', icon: Wallet },
   { key: 'profile', label: 'Perfil', icon: User },
 ];
+
+export const tabs = allTabs.filter(
+  tab => CLUBE_ATIVO || tab.key !== 'benefits',
+);
 
 export function TabBar({
   active,

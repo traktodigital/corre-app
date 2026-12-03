@@ -1,3 +1,4 @@
+import { CLUBE_ATIVO } from '../../../../core/config/flags';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ScreenProps } from '../../../../app/navigation';
@@ -54,7 +55,11 @@ export function SignupScreen({ navigation }: ScreenProps<'Signup'>) {
   return (
     <AuthLayout
       title="Cria sua conta"
-      subtitle="Um minuto e você já resgata benefício na rua."
+      subtitle={
+        CLUBE_ATIVO
+          ? 'Um minuto e você já resgata benefício na rua.'
+          : 'Um minuto e você já organiza o seu corre.'
+      }
       footer={
         <Pressable
           accessibilityRole="link"

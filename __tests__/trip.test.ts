@@ -4,7 +4,9 @@ import {
   formatClock,
   formatDuration,
   formatKm,
+  formatKmValue,
   groupByMonth,
+  locationCell,
   parseBrazilianNumber,
   parseOdometer,
   parseRoute,
@@ -87,6 +89,10 @@ describe('jornada: formatação', () => {
   it('km e duração', () => {
     expect(formatKm(42.36)).toBe('42,4 km');
     expect(formatKm(null)).toBe('0,0 km');
+    // Mesmo arredondamento do banco (resumo e Início): o toFixed dava 2,5.
+    expect(formatKm(2.55)).toBe('2,6 km');
+    expect(formatKmValue(2.55)).toBe('2,6');
+    expect(formatKmValue(1.15)).toBe('1,2');
     expect(formatDuration(72 * 60_000)).toBe('1h 12min');
     expect(formatDuration(5 * 60_000)).toBe('5min');
   });
@@ -185,5 +191,38 @@ describe('jornada: páginas do histórico', () => {
       { id: 'c' },
     ]);
     expect(appendPage([], first)).toEqual(first);
+  });
+});
+
+describe('jornada: célula da inteligência coletiva', () => {
+  const now = 1_700_000_000_000;
+  const at = (
+    lat: number,
+    lng: number,
+    accuracy: number | null,
+    age: number,
+  ) => ({
+    lat,
+    lng,
+    accuracy,
+    time: now - age,
+  });
+
+  it('corta a posição numa grade de 0,01° (sem guardar a coordenada)', () => {
+    expect(locationCell(at(-16.6869, -49.2648, 15, 0), now)).toBe(
+      '-16.69,-49.27',
+    );
+    expect(locationCell(at(-16.6801, -49.2601, null, 0), now)).toBe(
+      '-16.69,-49.27',
+    );
+  });
+
+  it('posição velha, imprecisa ou ausente fica sem célula', () => {
+    expect(locationCell(null, now)).toBeNull();
+    expect(
+      locationCell({ lat: -16.6, lng: -49.2, accuracy: 10, time: null }, now),
+    ).toBeNull();
+    expect(locationCell(at(-16.6, -49.2, 10, 31 * 60_000), now)).toBeNull();
+    expect(locationCell(at(-16.6, -49.2, 900, 0), now)).toBeNull();
   });
 });

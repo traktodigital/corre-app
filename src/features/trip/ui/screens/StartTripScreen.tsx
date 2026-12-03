@@ -17,7 +17,15 @@ import {
   useDialog,
 } from '../../../../shared/ui';
 import { STALE, useQuery } from '../../../../shared/hooks/useQuery';
+import { useTheme } from '../../../../shared/theme';
 import { useSession } from '../../../auth';
+import {
+  dashboardPatch,
+  ReadPhotoButton,
+  suggestedLabel,
+  useSuggestedFields,
+  type PhotoSuggestion,
+} from '../../../ligeirin';
 import {
   listDeliveryApps,
   openTrip,
@@ -37,6 +45,12 @@ const TANK_LEVELS = [
   { label: 'Cheio', value: 100 },
 ];
 
+const TANK_STEPS = TANK_LEVELS.map(level => level.value);
+
+const PENDING_TRIP_FOLDER = 'nova-jornada';
+
+type UploadedFile = { uri: string; path: string };
+
 const NO_LOCATION_MESSAGE: Record<
   Exclude<PermissionStatus, 'granted'>,
   string
@@ -50,7 +64,9 @@ const NO_LOCATION_MESSAGE: Record<
 
 export function StartTripScreen({ navigation }: ScreenProps<'StartTrip'>) {
   const dialog = useDialog();
+  const { colors } = useTheme();
   const { user } = useSession();
+  const suggested = useSuggestedFields();
   const apps = useQuery(tripQueryKeys.deliveryApps, listDeliveryApps, {
     staleMs: STALE.reference,
   });
@@ -61,6 +77,54 @@ export function StartTripScreen({ navigation }: ScreenProps<'StartTrip'>) {
   const [tankLevel, setTankLevel] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [uploadedPhoto, setUploadedPhoto] = useState<UploadedFile | null>(null);
+
+  async function uploadPanelForReading(): Promise<string> {
+    if (!user || !photo) {
+      throw new Error('missing_photo');
+    }
+    if (uploadedPhoto?.uri === photo.uri) {
+      return uploadedPhoto.path;
+    }
+    const path = await uploadTripFile(
+      user.id,
+      PENDING_TRIP_FOLDER,
+      'painel-inicio',
+      photo,
+    );
+    setUploadedPhoto({ uri: photo.uri, path });
+    return path;
+  }
+
+  function applyPanelSuggestion(suggestion: PhotoSuggestion): number {
+    if (suggestion.kind !== 'dashboard') {
+      return 0;
+    }
+    const patch = dashboardPatch(
+      { odometer, tankLevel },
+      suggestion,
+      TANK_STEPS,
+    );
+    if (patch.odometer !== undefined) {
+      setOdometer(patch.odometer);
+    }
+    if (patch.tankLevel !== undefined) {
+      setTankLevel(patch.tankLevel);
+    }
+    const keys = Object.keys(patch);
+    suggested.mark(keys);
+    return keys.length;
+  }
+
+  function changeOdometer(text: string) {
+    setOdometer(text);
+    suggested.clear('odometer');
+  }
+
+  function changeTankLevel(value: number) {
+    setTankLevel(tankLevel === value ? null : value);
+    suggested.clear('tankLevel');
+  }
 
   function toggleApp(id: string) {
     setSelectedApps(current =>
@@ -80,12 +144,10 @@ export function StartTripScreen({ navigation }: ScreenProps<'StartTrip'>) {
         odometer: parseOdometer(odometer)!,
         tankLevel,
       });
-      const path = await uploadTripFile(
-        user.id,
-        tripId,
-        'painel-inicio',
-        photo,
-      );
+      const path =
+        uploadedPhoto?.uri === photo.uri
+          ? uploadedPhoto.path
+          : await uploadTripFile(user.id, tripId, 'painel-inicio', photo);
       await saveStartPanelPhoto(tripId, path);
       if (withTracking) {
         await locationTracker.start(tripId);
@@ -150,13 +212,27 @@ export function StartTripScreen({ navigation }: ScreenProps<'StartTrip'>) {
           photo={photo}
           onPhoto={setPhoto}
         />
+        {photo && user ? (
+          <ReadPhotoButton
+            key={photo.uri}
+            kind="dashboard"
+            upload={uploadPanelForReading}
+            onSuggestion={applyPanelSuggestion}
+            disabled={submitting}
+          />
+        ) : null}
         <Input
-          label="Km no odômetro"
+          label={suggestedLabel('Km no odômetro', suggested.has('odometer'))}
           keyboardType="number-pad"
           value={odometer}
-          onChangeText={setOdometer}
+          onChangeText={changeOdometer}
           placeholder="Ex.: 23450"
           maxLength={7}
+          style={
+            suggested.has('odometer')
+              ? { borderColor: colors.warning }
+              : undefined
+          }
         />
         <Text variant="small">Combustível</Text>
         <View style={styles.chips}>
@@ -171,16 +247,22 @@ export function StartTripScreen({ navigation }: ScreenProps<'StartTrip'>) {
             onPress={() => setFuel('ethanol')}
           />
         </View>
-        <Text variant="small">Tanque agora (opcional)</Text>
+        <Text
+          variant="small"
+          tone={suggested.has('tankLevel') ? 'warning' : 'default'}
+        >
+          {suggestedLabel(
+            'Tanque agora (opcional)',
+            suggested.has('tankLevel'),
+          )}
+        </Text>
         <View style={styles.chips}>
           {TANK_LEVELS.map(level => (
             <Chip
               key={level.value}
               label={level.label}
               selected={tankLevel === level.value}
-              onPress={() =>
-                setTankLevel(tankLevel === level.value ? null : level.value)
-              }
+              onPress={() => changeTankLevel(level.value)}
             />
           ))}
         </View>

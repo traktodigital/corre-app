@@ -1,4 +1,6 @@
+import { CLUBE_ATIVO } from '../../../../core/config/flags';
 import { StyleSheet, View } from 'react-native';
+import Bike from 'lucide-react-native/icons/bike';
 import Gift from 'lucide-react-native/icons/gift';
 import IdCard from 'lucide-react-native/icons/id-card';
 
@@ -8,11 +10,17 @@ import { useTheme } from '../../../../shared/theme';
 import { AuthLayout } from '../components/AuthLayout';
 
 const highlights = [
-  {
-    icon: Gift,
-    title: 'Descontos de verdade no seu corre',
-    text: 'Óleo, peça, lanche, oficina e capacete com preço de quem roda o dia inteiro.',
-  },
+  CLUBE_ATIVO
+    ? {
+        icon: Gift,
+        title: 'Descontos de verdade no seu corre',
+        text: 'Óleo, peça, lanche, oficina e capacete com preço de quem roda o dia inteiro.',
+      }
+    : {
+        icon: Bike,
+        title: 'Seu corre organizado',
+        text: 'Km, gastos e ganhos de cada jornada, com o resumo do dia.',
+      },
   {
     icon: IdCard,
     title: 'Sua associação no bolso',
@@ -26,7 +34,11 @@ export function WelcomeScreen({ navigation }: ScreenProps<'Welcome'>) {
   return (
     <AuthLayout
       title="Bem-vindo ao Sou Corre"
-      subtitle="O app de quem move a cidade. Desconto no que você usa, carteirinha na mão e o seu corre organizado."
+      subtitle={
+        CLUBE_ATIVO
+          ? 'O app de quem move a cidade. Desconto no que você usa, carteirinha na mão e o seu corre organizado.'
+          : 'O app de quem move a cidade. Carteirinha na mão e o seu corre organizado.'
+      }
     >
       <View style={styles.list}>
         {highlights.map(({ icon: Icon, title, text }) => (

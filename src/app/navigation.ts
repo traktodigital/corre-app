@@ -34,6 +34,9 @@ export type RootStackParamList = {
   AccidentForm: undefined;
   AccidentConsent: { report: AccidentReport };
   ThreeB: undefined;
+
+  LigeirinChat: undefined;
+  LigeirinIntro: undefined;
 };
 
 export type ScreenProps<T extends keyof RootStackParamList> =

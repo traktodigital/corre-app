@@ -15,6 +15,7 @@ class MainApplication : Application(), ReactApplication {
       packageList =
         PackageList(this).packages.apply {
           add(br.com.trakto.corre.trip.TripTrackerPackage())
+          add(br.com.trakto.corre.speech.SpeakerPackage())
         },
     )
   }

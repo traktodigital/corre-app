@@ -30,7 +30,8 @@ import {
   listDeliveryApps,
   readRouteFile,
 } from '../../data/tripRepository';
-import { formatClock, type TripPeriod } from '../../domain';
+import { formatClock, formatKmValue, type TripPeriod } from '../../domain';
+import { NarrateDayButton } from '../../../ligeirin';
 import { RouteMap } from '../components/RouteMap';
 import { tripQueryKeys } from '../queryKeys';
 
@@ -50,7 +51,7 @@ function money(value: number | null): Amount {
 }
 
 function km(value: number): Amount {
-  return { value: value.toFixed(1).replace('.', ','), unit: 'KM' };
+  return { value: formatKmValue(value), unit: 'KM' };
 }
 
 function heroTitle(period: TripPeriod | undefined): string {
@@ -194,6 +195,7 @@ export function TripSummaryScreen({
             )
           ) : (
             <>
+              <NarrateDayButton />
               <Text variant="h2">Detalhes da jornada</Text>
               <Card padding={20} style={styles.card}>
                 <View style={styles.row}>

@@ -174,7 +174,7 @@ dedicado) sem mexer no app inteiro.
 | **Ganho por km por app só em dia de app único** | Com mais de um app marcado na jornada, o odômetro não separa os km. Nesses dias, mostrar só o ganho/km **do dia** (rotulado como média do dia). O comparativo "app X paga mais por km que Y" usa apenas jornadas com 1 app |
 | **Piso de confiabilidade** (proposta do Léo, número a confirmar) | Só mostrar uma média com **≥ 20 registros, de ≥ 10 entregadores diferentes**, na combinação região + janela + app, **nos últimos 30 dias**. Abaixo disso: "ainda não temos dado suficiente aqui". Aplicado no SQL (`having`), não na tela |
 | **Separado do comercial de verdade** | Função de agregação própria, `SECURITY DEFINER`, que devolve **só agregados** (nunca linha individual) e **não lê** `parceiros` nem o nível comercial. A recomendação comercial (ADR-0005 §6.4) é outro caminho. Os dois nunca se misturam no código |
-| **Região** | Célula aproximada (~1 km) da jornada/abastecimento. Fica guardada só a célula, não o trajeto (ADR-0003 D6). Na v1, a cidade do perfil pode servir enquanto a célula não existe |
+| **Região** | Célula aproximada (~1 km) da jornada/abastecimento. Fica guardada só a célula, não o trajeto (ADR-0003 D6). Na v1, a cidade do perfil pode servir enquanto a célula não existe. **Feito em 27/11:** o app grava a célula (grade de 0,01°, ~1,1 km) ao abrir a jornada e no abastecimento, a partir da última posição do GPS; posição com mais de 30 min ou erro acima de 500 m fica `null` (`trip/domain/rules.ts`, `locationCell`) |
 | **Clima e trânsito** ("melhor horário") | Fica para depois: clima tem API grátis (ex.: Open-Meteo); trânsito costuma ser pago. Começar só com o histórico de ganho |
 
 ## 7. Decisões de negócio em aberto

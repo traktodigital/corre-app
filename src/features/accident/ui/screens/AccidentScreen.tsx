@@ -3,6 +3,7 @@ import PhoneCall from 'lucide-react-native/icons/phone-call';
 import type { ScreenProps } from '../../../../app/navigation';
 import { Screen } from '../../../../shared/layout';
 import { Button, Text, useDialog } from '../../../../shared/ui';
+import { ThreeBVideo } from '../ThreeBVideo';
 
 const LINES = [
   { number: '193', label: 'Bombeiros' },
@@ -45,6 +46,7 @@ export function AccidentScreen({ navigation }: ScreenProps<'Accident'>) {
             Se você quer saber dos seus direitos depois de um acidente, a 3B
             Indenizações faz uma análise gratuita.
           </Text>
+          <ThreeBVideo />
           <Button
             title="Saber meus direitos"
             size="lg"

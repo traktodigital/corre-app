@@ -20,6 +20,14 @@ import { STALE, useQuery } from '../../../../shared/hooks/useQuery';
 import { useTheme } from '../../../../shared/theme';
 import { useSession } from '../../../auth';
 import {
+  dashboardPatch,
+  earningsPatch,
+  ReadPhotoButton,
+  suggestedLabel,
+  useSuggestedFields,
+  type PhotoSuggestion,
+} from '../../../ligeirin';
+import {
   closeTrip,
   fetchOpenTrip,
   listDeliveryApps,
@@ -40,6 +48,13 @@ type EarningForm = { amount: string; rides: string; receipts: LocalFile[] };
 
 const EMPTY_EARNING: EarningForm = { amount: '', rides: '', receipts: [] };
 
+const amountField = (appId: string) => `amount:${appId}`;
+
+function lastImage(files: LocalFile[]): LocalFile | null {
+  const images = files.filter(file => file.type.startsWith('image/'));
+  return images.length ? images[images.length - 1] : null;
+}
+
 export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
   const dialog = useDialog();
   const { tripId } = route.params;
@@ -57,6 +72,8 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
   const [earnings, setEarnings] = useState<Record<string, EarningForm>>({});
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const suggested = useSuggestedFields();
+  const [uploaded, setUploaded] = useState<Record<string, string>>({});
 
   const trip = openTripQuery.data;
   const appName = (id: string) => apps.data?.find(a => a.id === id)?.name ?? id;
@@ -67,6 +84,58 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
       ...current,
       [appId]: { ...earningFor(appId), ...patch },
     }));
+
+  async function uploadOnce(name: string, file: LocalFile): Promise<string> {
+    if (!user) {
+      throw new Error('missing_user');
+    }
+    const existing = uploaded[file.uri];
+    if (existing) {
+      return existing;
+    }
+    const path = await uploadTripFile(user.id, tripId, name, file);
+    setUploaded(current => ({ ...current, [file.uri]: path }));
+    return path;
+  }
+
+  function applyPanelSuggestion(suggestion: PhotoSuggestion): number {
+    if (suggestion.kind !== 'dashboard') {
+      return 0;
+    }
+    const patch = dashboardPatch({ odometer }, suggestion);
+    if (patch.odometer === undefined) {
+      return 0;
+    }
+    setOdometer(patch.odometer);
+    suggested.mark(['odometer']);
+    return 1;
+  }
+
+  function applyEarningsSuggestion(suggestion: PhotoSuggestion): number {
+    if (suggestion.kind !== 'earnings' || !trip) {
+      return 0;
+    }
+    const current = Object.fromEntries(
+      trip.appIds.map(appId => [appId, earningFor(appId).amount]),
+    );
+    const patch = earningsPatch(current, suggestion, trip.appIds);
+    const appIds = Object.keys(patch);
+    for (const appId of appIds) {
+      updateEarning(appId, { amount: patch[appId] });
+    }
+    suggested.mark(appIds.map(amountField));
+    return appIds.length;
+  }
+
+  function changeOdometer(text: string) {
+    setOdometer(text);
+    suggested.clear('odometer');
+  }
+
+  function changeAmount(appId: string, amount: string) {
+    updateEarning(appId, { amount });
+    suggested.clear(amountField(appId));
+  }
 
   async function attach(appId: string) {
     const result = await pickFiles({ kinds: ['image', 'pdf'], multiple: true });
@@ -94,18 +163,11 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
             type: 'text/csv',
           }).catch(() => null)
         : null;
-      const panelPath = await uploadTripFile(
-        user.id,
-        tripId,
-        'painel-fim',
-        photo,
-      );
+      const panelPath = await uploadOnce('painel-fim', photo);
       for (const appId of trip.appIds) {
         const form = earningFor(appId);
         const receiptPaths = await Promise.all(
-          form.receipts.map(file =>
-            uploadTripFile(user.id, tripId, `comprovante-${appId}`, file),
-          ),
+          form.receipts.map(file => uploadOnce(`comprovante-${appId}`, file)),
         );
         await saveEarning(tripId, {
           appId,
@@ -201,12 +263,26 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
           photo={photo}
           onPhoto={setPhoto}
         />
+        {photo ? (
+          <ReadPhotoButton
+            key={photo.uri}
+            kind="dashboard"
+            upload={() => uploadOnce('painel-fim', photo)}
+            onSuggestion={applyPanelSuggestion}
+            disabled={submitting}
+          />
+        ) : null}
         <Input
-          label="Km no odômetro"
+          label={suggestedLabel('Km no odômetro', suggested.has('odometer'))}
           keyboardType="number-pad"
           value={odometer}
-          onChangeText={setOdometer}
+          onChangeText={changeOdometer}
           maxLength={7}
+          style={
+            suggested.has('odometer')
+              ? { borderColor: colors.warning }
+              : undefined
+          }
           placeholder={
             trip.startOdometer !== null
               ? `Abriu com ${trip.startOdometer}`
@@ -222,17 +298,24 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
         </Text>
         {trip.appIds.map(appId => {
           const form = earningFor(appId);
+          const image = lastImage(form.receipts);
+          const amountSuggested = suggested.has(amountField(appId));
           return (
             <Card key={appId} style={styles.app}>
               <Text variant="title">{appName(appId)}</Text>
               <View style={styles.row}>
                 <View style={styles.flex}>
                   <Input
-                    label="Ganho (R$)"
+                    label={suggestedLabel('Ganho (R$)', amountSuggested)}
                     keyboardType="decimal-pad"
                     value={form.amount}
-                    onChangeText={amount => updateEarning(appId, { amount })}
+                    onChangeText={amount => changeAmount(appId, amount)}
                     placeholder="0,00"
+                    style={
+                      amountSuggested
+                        ? { borderColor: colors.warning }
+                        : undefined
+                    }
                   />
                 </View>
                 <View style={styles.flex}>
@@ -255,6 +338,15 @@ export function EndTripScreen({ navigation, route }: ScreenProps<'EndTrip'>) {
                   onPress={() => attach(appId)}
                 />
               </View>
+              {image ? (
+                <ReadPhotoButton
+                  key={image.uri}
+                  kind="earnings"
+                  upload={() => uploadOnce(`comprovante-${appId}`, image)}
+                  onSuggestion={applyEarningsSuggestion}
+                  disabled={submitting}
+                />
+              ) : null}
             </Card>
           );
         })}

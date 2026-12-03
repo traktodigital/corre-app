@@ -74,8 +74,10 @@ class TripTrackerModule(private val context: ReactApplicationContext) : ReactCon
     }
     try {
       val manager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
-      val best = manager.getProviders(true)
+      val known = manager.getProviders(true)
         .mapNotNull { provider -> manager.getLastKnownLocation(provider) }
+      val best = known.maxByOrNull { location -> location.time }
+      val withSpeed = known.filter { location -> location.hasSpeed() }
         .maxByOrNull { location -> location.time }
       promise.resolve(
         best?.let { location ->
@@ -84,6 +86,9 @@ class TripTrackerModule(private val context: ReactApplicationContext) : ReactCon
             putDouble("lng", location.longitude)
             putDouble("accuracy", if (location.hasAccuracy()) location.accuracy.toDouble() else -1.0)
             putDouble("time", location.time.toDouble())
+            if (withSpeed != null && location.time - withSpeed.time <= SPEED_MAX_LAG_MS) {
+              putDouble("speed", withSpeed.speed.toDouble())
+            }
           }
         },
       )
@@ -161,5 +166,6 @@ class TripTrackerModule(private val context: ReactApplicationContext) : ReactCon
     const val ERROR_SECURITY = "security_error"
     const val ERROR_START = "start_failed"
     const val ERROR_CLOSED = "trip_closed"
+    private const val SPEED_MAX_LAG_MS = 15_000L
   }
 }

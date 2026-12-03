@@ -34,7 +34,7 @@ Na prática, isso adianta para agora a Fase 2 da ADR-0002 e a coleta de dados da
 | D5 | **A conta é do banco, não do LLM.** O resumo (km, gasto, ganho por app, custo/km, ganho/km, ganho/hora) sai de uma RPC SQL determinística, e o Ligeirin só narra (mesmo princípio da conciliação na Plataforma de Agentes) |
 | D6 | **A IA não grava sozinha.** O que ela lê na foto volta para o app como sugestão, o entregador confere e corrige, e só então o app grava |
 | D7 | **O app nunca fala direto com o Archon.** Uma Edge Function `ligeirin` valida o JWT do Supabase e chama o Archon com a chave do tenant (ver 3.2) |
-| D8 | **O Archon não recebe `service_role`.** As ferramentas do Ligeirin leem o Supabase com o **token do próprio usuário** (repassado pelo proxy e válido por cerca de 1 h), então a RLS garante que ele só vê os dados daquela pessoa |
+| D8 | **O Archon não recebe `service_role`.** As ferramentas do Ligeirin leem o Supabase com o **token do próprio usuário** (repassado pelo proxy e válido por cerca de 1 h), então a RLS garante que ele só vê os dados daquela pessoa. **Revista na ADR-0010 (27/11):** o Archon não tem como receber o token e o gravaria para sempre no `agent_trail`; o proxy passa a mandar só os dados (ADR-0010 D1) |
 
 ## 3. Arquitetura
 
@@ -167,7 +167,7 @@ O que **não pode depender do LLM** fica em código determinístico, antes ou de
 | Categoria recusada 2 vezes some por 30 dias | `ligeirin_recusas` (usuário, categoria, data) |
 | Sem emoji / exclamação em série; zero humor em segurança, acidente, dinheiro curto ou saúde | Validador da resposta (regex) + flag `modo_serio` nesses contextos |
 | Número sempre vem de ferramenta (D5); quando não sabe, diz que não sabe | Ferramentas só de leitura. Resposta com número sem fonte é bloqueada |
-| **Não vê dado de saúde** (separação técnica) | **D8 revisto:** o proxy `ligeirin` emite um JWT curto com a claim `escopo: ligeirin`. As tabelas sensíveis (saúde, CPF, documentos) ganham política **RESTRICTIVE** que nega esse escopo. O Ligeirin só chama RPCs de uma lista fechada |
+| **Não vê dado de saúde** (separação técnica) | **D8 revisto:** o proxy `ligeirin` emite um JWT curto com a claim `escopo: ligeirin`. As tabelas sensíveis (saúde, CPF, documentos) ganham política **RESTRICTIVE** que nega esse escopo. O Ligeirin só chama RPCs de uma lista fechada. **ADR-0010 D2:** na v1 a lista fechada fica no proxy, que só manda o pacote de dados; o JWT com escopo fica para o WhatsApp |
 
 ### 6.5 Canais e lacunas novas
 

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { CLUBE_ATIVO } from '../../../../core/config/flags';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import ClipboardCheck from 'lucide-react-native/icons/clipboard-check';
@@ -32,6 +34,7 @@ import { firstName, useSession } from '../../../auth';
 import { ThreeBConsentAction } from '../../../accident';
 import { clearCardCache } from '../../../wallet';
 import { fetchSavings } from '../../../club';
+import { requestAssistantDataDeletion } from '../../../ligeirin';
 import {
   deleteMyAccount,
   fetchProfile,
@@ -54,9 +57,12 @@ export function ProfileScreen() {
   const profileQuery = useQuery(userId ? `profile:${userId}` : null, () =>
     fetchProfile(userId!),
   );
-  const savingsQuery = useQuery(userId ? `savings:${userId}` : null, () =>
-    fetchSavings(userId!),
+  const savingsQuery = useQuery(
+    CLUBE_ATIVO && userId ? `savings:${userId}` : null,
+    () => fetchSavings(userId!),
   );
+  // A exclusão leva alguns segundos (Archon + RPC): sem isso a tela fica parada.
+  const [deleting, setDeleting] = useState(false);
 
   if (!user) {
     return (
@@ -64,7 +70,11 @@ export function ProfileScreen() {
         <EmptyState
           icon={User}
           title="Crie sua conta primeiro"
-          description="Entre pra ver seu perfil, sua carteirinha e seus descontos."
+          description={
+            CLUBE_ATIVO
+              ? 'Entre pra ver seu perfil, sua carteirinha e seus descontos.'
+              : 'Entre pra ver seu perfil e sua carteirinha.'
+          }
           action={
             <Button
               title="Entrar ou criar conta"
@@ -83,9 +93,12 @@ export function ProfileScreen() {
   }
 
   async function deleteAccount() {
+    setDeleting(true);
+    await requestAssistantDataDeletion();
     try {
       await deleteMyAccount();
     } catch {
+      setDeleting(false);
       dialog(
         'Não deu pra excluir',
         'Confira sua conexão e tente de novo. Se continuar, fale com o suporte.',
@@ -140,14 +153,16 @@ export function ProfileScreen() {
         </View>
       </Card>
 
-      <Card padding={20}>
-        <Text variant="small" tone="muted">
-          Você já economizou
-        </Text>
-        <Text variant="hero" tone="highlight">
-          {formatCurrency(savingsQuery.data?.total ?? 0)}
-        </Text>
-      </Card>
+      {CLUBE_ATIVO ? (
+        <Card padding={20}>
+          <Text variant="small" tone="muted">
+            Você já economizou
+          </Text>
+          <Text variant="hero" tone="highlight">
+            {formatCurrency(savingsQuery.data?.total ?? 0)}
+          </Text>
+        </Card>
+      ) : null}
 
       {profileQuery.loading ? (
         <ListSkeleton rows={2} />
@@ -175,11 +190,13 @@ export function ProfileScreen() {
           label="Contato de emergência"
           onPress={() => navigation.navigate('EmergencyContact')}
         />
-        <ProfileAction
-          icon={History}
-          label="Histórico de resgates"
-          onPress={() => navigation.navigate('RedemptionHistory')}
-        />
+        {CLUBE_ATIVO ? (
+          <ProfileAction
+            icon={History}
+            label="Histórico de resgates"
+            onPress={() => navigation.navigate('RedemptionHistory')}
+          />
+        ) : null}
         <ProfileAction
           icon={ShieldCheck}
           label="Política de privacidade"
@@ -188,8 +205,9 @@ export function ProfileScreen() {
         <ThreeBConsentAction />
         <ProfileAction
           icon={Trash2}
-          label="Excluir minha conta"
+          label={deleting ? 'Excluindo…' : 'Excluir minha conta'}
           onPress={confirmDeleteAccount}
+          loading={deleting}
         />
       </View>
 
@@ -199,6 +217,7 @@ export function ProfileScreen() {
         title="Sair da conta"
         icon={<LogOut size={16} color={colors.foreground} />}
         onPress={handleSignOut}
+        disabled={deleting}
       />
 
       <DeveloperCredits />

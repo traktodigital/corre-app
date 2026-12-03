@@ -79,3 +79,4 @@ src/core/config/env.ts
 goias-delivery-link/
 ios/build/
 .env
+LIVEKIT-KEY.MD

@@ -6,6 +6,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme';
 
 export function Screen({
@@ -19,6 +20,7 @@ export function Screen({
   onRefresh?: () => Promise<unknown> | void;
 }) {
   const { colors, layout } = useTheme();
+  const insets = useSafeAreaInsets();
   const [atualizando, setAtualizando] = useState(false);
   const puxou = useCallback(async () => {
     if (!onRefresh) {
@@ -72,7 +74,12 @@ export function Screen({
         }
         contentContainerStyle={[
           styles.scroll,
-          { paddingHorizontal: layout.screenPadding },
+          // Edge-to-edge: a tela vai até debaixo da barra do sistema, e o SOS
+          // fica acima dela. Sem somar o inset, o fim do conteúdo ficava sob ele.
+          {
+            paddingHorizontal: layout.screenPadding,
+            paddingBottom: SOS_SPACE + insets.bottom,
+          },
         ]}
       >
         {content}
@@ -81,8 +88,11 @@ export function Screen({
   );
 }
 
+// Espaço do botão SOS flutuante: 24 da borda + 64 do botão + 16 de folga.
+const SOS_SPACE = 104;
+
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  scroll: { paddingTop: 20, paddingBottom: 104 },
+  scroll: { paddingTop: 20 },
   content: { width: '100%', alignSelf: 'center' },
 });
