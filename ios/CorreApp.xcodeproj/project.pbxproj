@@ -56,6 +56,15 @@
 			name = CorreApp;
 			sourceTree = "<group>";
 		};
+		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+				5DCACB8F33CDC322A6C60F78 /* libPods-CorreApp.a */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		755FAA24DF39973F537613EE /* Speech */ = {
 			isa = PBXGroup;
 			children = (
@@ -64,15 +73,6 @@
 			);
 			name = Speech;
 			path = CorreApp/Speech;
-			sourceTree = "<group>";
-		};
-		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-CorreApp.a */,
-			);
-			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
