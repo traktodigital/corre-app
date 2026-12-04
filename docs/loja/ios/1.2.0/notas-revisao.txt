@@ -1,0 +1,25 @@
+Sou Corre helps delivery workers in Brazil track their work day. The app is in Brazilian Portuguese.
+
+WHAT CHANGED IN 1.2.0
+The partner discount club is turned off for now. The app focuses on the work day ("jornada"), the association membership card, an SOS button and an optional AI assistant.
+
+DEMO ACCOUNT
+The credentials above belong to a member already approved by the association, so no approval wait is needed.
+
+HOW TO TEST
+1. Tap "Entrar" and sign in with the demo account.
+2. "Entregas" tab > "Iniciar jornada": pick an app, add a dashboard photo (camera or gallery), type any odometer value, pick a fuel type and tap "Começar jornada". Allow location "While Using the App".
+3. Move or simulate a route: the km counter rises. Switch to another app and GPS keeps counting (background location, with the blue location indicator), while the Live Activity shows the km in the Dynamic Island and on the Lock Screen.
+4. "Encerrar jornada" closes it and shows the summary. "Ver todas as jornadas" lists past journeys with the route.
+5. "Carteira" tab: digital membership card with QR code.
+6. "SOS" button: emergency screen to call 192/193 and alert a trusted contact. Please do not place real emergency calls.
+7. "Seu Ligeirin" (Início tab): opt-in AI chat. It asks for consent before sending journey numbers to the AI provider (Anthropic). Name, CPF, phone, plate and location are never sent.
+
+BACKGROUND LOCATION
+Used only while a journey is open, to keep counting km when the rider switches to the delivery app. The app asks only for "While Using the App" permission, never "Always". Ending the journey stops location updates.
+
+ACCOUNT DELETION
+"Perfil" tab > "Excluir minha conta". This permanently deletes the account, so please test it last.
+
+PAYMENTS
+The app has no in-app payments and sells no digital goods.

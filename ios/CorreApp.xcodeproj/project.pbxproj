@@ -10,11 +10,44 @@
 		0C80B921A6F3F58F76C31292 /* libPods-CorreApp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-CorreApp.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		156654FEA2738CA1DAC7ED0B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		2FA5482DCEA07C58D612E5D1 /* CorreTripWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D3064D16087027727F7F753 /* CorreTripWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3A46CE80AEF779C3C44AA0C6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9580D2653553491123615245 /* Foundation.framework */; };
+		42F145126318303ED9F0BFC0 /* TripActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90BA8ACB23A370D92021B9A9 /* TripActivityAttributes.swift */; };
+		4B619E42BB91F30FB373C0E3 /* TripTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C4E5713BE9090728F48ACB3 /* TripTracker.m */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8D24E64BD34117A3AFD2E789 /* TripTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861E0EE2A64A612FAD8AFD41 /* TripTracker.swift */; };
+		A71E1E0DAA86A760E9FB998A /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA6C7C75A589FF5F4F5DBD2C /* WidgetKit.framework */; };
+		B1516D86A56ACD16839E1CD4 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 53526C8EEEEEFEEA7B7B7746 /* SwiftUI.framework */; };
+		C509EDB3150FD2630F28A915 /* CorreTripWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E93B4561A4101095A116564 /* CorreTripWidget.swift */; };
 		C6292EB132E12DBCFCB39117 /* Speaker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ECAC081544FA1898663FE69 /* Speaker.swift */; };
 		CF735E092BD68DD689510285 /* Speaker.m in Sources */ = {isa = PBXBuildFile; fileRef = CA52DA8D2E8075B5E4AFC7ED /* Speaker.m */; };
+		D3E376C41B3CFE8221A8DD00 /* TripActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90BA8ACB23A370D92021B9A9 /* TripActivityAttributes.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		28384DC98CB584A43A46E535 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A18F719C07B4A7C439508CD8;
+			remoteInfo = CorreTripWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		105F93BFFCE36D4DB2877CC3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				2FA5482DCEA07C58D612E5D1 /* CorreTripWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		13B07F961A680F5B00A75B9A /* CorreApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CorreApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -23,12 +56,21 @@
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = CorreApp/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2ECAC081544FA1898663FE69 /* Speaker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Speaker.swift; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-CorreApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CorreApp.debug.xcconfig"; path = "Target Support Files/Pods-CorreApp/Pods-CorreApp.debug.xcconfig"; sourceTree = "<group>"; };
+		4D3064D16087027727F7F753 /* CorreTripWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CorreTripWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		53526C8EEEEEFEEA7B7B7746 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
 		5709B34CF0A7D63546082F79 /* Pods-CorreApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CorreApp.release.xcconfig"; path = "Target Support Files/Pods-CorreApp/Pods-CorreApp.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-CorreApp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-CorreApp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E93B4561A4101095A116564 /* CorreTripWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CorreTripWidget.swift; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = CorreApp/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = CorreApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		861E0EE2A64A612FAD8AFD41 /* TripTracker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TripTracker.swift; sourceTree = "<group>"; };
+		8C4E5713BE9090728F48ACB3 /* TripTracker.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = TripTracker.m; sourceTree = "<group>"; };
+		90BA8ACB23A370D92021B9A9 /* TripActivityAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TripActivityAttributes.swift; sourceTree = "<group>"; };
+		9580D2653553491123615245 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		CA52DA8D2E8075B5E4AFC7ED /* Speaker.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Speaker.m; sourceTree = "<group>"; };
+		E1ADC850BFF45DF27BBFD053 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		FA6C7C75A589FF5F4F5DBD2C /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +79,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-CorreApp.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		15087296189B51EECBC0EBF8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3A46CE80AEF779C3C44AA0C6 /* Foundation.framework in Frameworks */,
+				A71E1E0DAA86A760E9FB998A /* WidgetKit.framework in Frameworks */,
+				B1516D86A56ACD16839E1CD4 /* SwiftUI.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,8 +104,19 @@
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 				755FAA24DF39973F537613EE /* Speech */,
+				D8052352FF244FFC2942F562 /* Trip */,
 			);
 			name = CorreApp;
+			sourceTree = "<group>";
+		};
+		188650EC42A8473D6BDFBD6C /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				9580D2653553491123615245 /* Foundation.framework */,
+				FA6C7C75A589FF5F4F5DBD2C /* WidgetKit.framework */,
+				53526C8EEEEEFEEA7B7B7746 /* SwiftUI.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
@@ -61,8 +124,19 @@
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-CorreApp.a */,
+				188650EC42A8473D6BDFBD6C /* iOS */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		37F787A6EF42BC9069A96FDE /* CorreTripWidget */ = {
+			isa = PBXGroup;
+			children = (
+				6E93B4561A4101095A116564 /* CorreTripWidget.swift */,
+				E1ADC850BFF45DF27BBFD053 /* Info.plist */,
+			);
+			name = CorreTripWidget;
+			path = CorreTripWidget;
 			sourceTree = "<group>";
 		};
 		755FAA24DF39973F537613EE /* Speech */ = {
@@ -90,6 +164,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				37F787A6EF42BC9069A96FDE /* CorreTripWidget */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -100,6 +175,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* CorreApp.app */,
+				4D3064D16087027727F7F753 /* CorreTripWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -111,6 +187,17 @@
 				5709B34CF0A7D63546082F79 /* Pods-CorreApp.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		D8052352FF244FFC2942F562 /* Trip */ = {
+			isa = PBXGroup;
+			children = (
+				861E0EE2A64A612FAD8AFD41 /* TripTracker.swift */,
+				8C4E5713BE9090728F48ACB3 /* TripTracker.m */,
+				90BA8ACB23A370D92021B9A9 /* TripActivityAttributes.swift */,
+			);
+			name = Trip;
+			path = CorreApp/Trip;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -127,15 +214,34 @@
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
 				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				105F93BFFCE36D4DB2877CC3 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F87739FF1E9B56D8DFAE7D67 /* PBXTargetDependency */,
 			);
 			name = CorreApp;
 			productName = CorreApp;
 			productReference = 13B07F961A680F5B00A75B9A /* CorreApp.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A18F719C07B4A7C439508CD8 /* CorreTripWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2270E80CA14C916C0B86DA4F /* Build configuration list for PBXNativeTarget "CorreTripWidget" */;
+			buildPhases = (
+				51AB689F08890F89BAC45AD8 /* Sources */,
+				15087296189B51EECBC0EBF8 /* Frameworks */,
+				8135AB9CB3B254169610D13F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CorreTripWidget;
+			productName = CorreTripWidget;
+			productReference = 4D3064D16087027727F7F753 /* CorreTripWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -164,6 +270,7 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* CorreApp */,
+				A18F719C07B4A7C439508CD8 /* CorreTripWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -176,6 +283,13 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				156654FEA2738CA1DAC7ED0B /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8135AB9CB3B254169610D13F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -264,10 +378,31 @@
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 				C6292EB132E12DBCFCB39117 /* Speaker.swift in Sources */,
 				CF735E092BD68DD689510285 /* Speaker.m in Sources */,
+				8D24E64BD34117A3AFD2E789 /* TripTracker.swift in Sources */,
+				4B619E42BB91F30FB373C0E3 /* TripTracker.m in Sources */,
+				42F145126318303ED9F0BFC0 /* TripActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		51AB689F08890F89BAC45AD8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C509EDB3150FD2630F28A915 /* CorreTripWidget.swift in Sources */,
+				D3E376C41B3CFE8221A8DD00 /* TripActivityAttributes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F87739FF1E9B56D8DFAE7D67 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = CorreTripWidget;
+			target = A18F719C07B4A7C439508CD8 /* CorreTripWidget */;
+			targetProxy = 28384DC98CB584A43A46E535 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
@@ -277,7 +412,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 87BW2UP49G;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = CorreApp/Info.plist;
@@ -286,7 +421,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -309,7 +444,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 87BW2UP49G;
 				INFOPLIST_FILE = CorreApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -317,7 +452,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -329,6 +464,35 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		397BD0F4B1E5F065490CC62E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 87BW2UP49G;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CorreTripWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.soucorre.app.CorreTripWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -488,6 +652,34 @@
 			};
 			name = Release;
 		};
+		C0A690D747F5DA102E9F3C43 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = 87BW2UP49G;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CorreTripWidget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = br.com.soucorre.app.CorreTripWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -496,6 +688,15 @@
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
 				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2270E80CA14C916C0B86DA4F /* Build configuration list for PBXNativeTarget "CorreTripWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				397BD0F4B1E5F065490CC62E /* Release */,
+				C0A690D747F5DA102E9F3C43 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
