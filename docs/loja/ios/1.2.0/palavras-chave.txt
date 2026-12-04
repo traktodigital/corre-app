@@ -1,0 +1,1 @@
+entregador,motoboy,km,jornada,gps,combustível,ganhos,gastos,ASSEMAG,carteirinha,SOS,delivery

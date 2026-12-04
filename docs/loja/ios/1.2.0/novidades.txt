@@ -1,0 +1,8 @@
+• Jornada do dia: o app conta os km pelo GPS, mesmo quando você troca de app.
+• Km e tempo da jornada na Dynamic Island e na tela bloqueada.
+• Registro de abastecimentos e resumo do dia: quanto rodou, gastou, fez e sobrou.
+• Histórico de jornadas com o trajeto.
+• Botão SOS para emergências.
+• Seu Ligeirin, assistente com inteligência artificial (opcional).
+• Botão para mostrar a senha ao entrar.
+• Os descontos em parceiros estão pausados por enquanto.

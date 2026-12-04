@@ -1,0 +1,24 @@
+O Sou Corre é o app de quem trabalha com entregas e move a cidade. Organize seu corre, saiba quanto sobra no fim do dia e tenha sua associação no bolso.
+
+JORNADA DO DIA
+Marque os apps em que vai rodar, tire a foto do painel e comece. O Sou Corre conta os quilômetros pelo GPS enquanto a jornada está aberta, mesmo quando você troca para o app de entregas.
+
+KM NA DYNAMIC ISLAND
+Acompanhe os quilômetros e o tempo da jornada na Dynamic Island e na tela bloqueada, sem abrir o app (iOS 16.2 ou mais novo).
+
+QUANTO SOBROU
+Registre abastecimentos e ganhos e veja quanto rodou, gastou, fez e sobrou no dia, com custo e ganho por km.
+
+HISTÓRICO
+Consulte as jornadas anteriores com o trajeto e o resumo de cada uma.
+
+SOS
+Botão de emergência para ligar para o 192 ou o 193 e avisar seu contato de confiança por WhatsApp ou SMS.
+
+SEU LIGEIRIN
+Assistente com inteligência artificial que conversa sobre os números das suas jornadas. Só funciona se você ativar, e dá para desligar quando quiser.
+
+CARTEIRINHA E FILIAÇÃO À ASSEMAG
+Peça a filiação à associação pelo app e, depois de aprovado, tenha a carteirinha digital com QR de verificação.
+
+A localização só é usada com a jornada aberta ou no SOS. Fechar o app encerra a contagem dos quilômetros.
